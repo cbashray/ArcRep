@@ -89,7 +89,7 @@ class _ExerciseSubstitutionSheet extends ConsumerWidget {
                       children: [
                         Text(
                           'Exercise Substitution',
-                          style: GoogleFonts.spaceGrotesk(
+                          style: GoogleFonts.bebasNeue(
                             fontSize: 18,
                             fontWeight: FontWeight.w500,
                             color: theme.colorScheme.onSurface,
@@ -97,7 +97,7 @@ class _ExerciseSubstitutionSheet extends ConsumerWidget {
                         ),
                         Text(
                           exerciseName,
-                          style: GoogleFonts.ibmPlexSans(
+                          style: GoogleFonts.inter(
                             fontSize: 14,
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
@@ -108,7 +108,7 @@ class _ExerciseSubstitutionSheet extends ConsumerWidget {
                   const Spacer(),
                   Text(
                     '${substitutions.length} alternatives',
-                    style: GoogleFonts.ibmPlexSans(
+                    style: GoogleFonts.inter(
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
                       color: theme.colorScheme.onSurfaceVariant,
@@ -126,7 +126,7 @@ class _ExerciseSubstitutionSheet extends ConsumerWidget {
                 children: [
                   Text(
                     'Filter by Equipment',
-                    style: GoogleFonts.ibmPlexSans(
+                    style: GoogleFonts.inter(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: theme.colorScheme.onSurface,
@@ -242,7 +242,7 @@ class _SubstitutionCard extends StatelessWidget {
                   children: [
                     Text(
                       substitution.name,
-                      style: GoogleFonts.ibmPlexSans(
+                      style: GoogleFonts.inter(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
                       ),
@@ -262,7 +262,7 @@ class _SubstitutionCard extends StatelessWidget {
                       ),
                       child: Text(
                         substitution.equipment,
-                        style: GoogleFonts.ibmPlexSans(
+                        style: GoogleFonts.inter(
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
                           color: theme.colorScheme.onSurfaceVariant,
@@ -278,7 +278,7 @@ class _SubstitutionCard extends StatelessWidget {
                       ),
                       child: Text(
                         substitution.difficulty,
-                        style: GoogleFonts.ibmPlexSans(
+                        style: GoogleFonts.inter(
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
                           color: _getDifficultyColor(substitution.difficulty),
@@ -295,7 +295,7 @@ class _SubstitutionCard extends StatelessWidget {
                         ),
                         child: Text(
                           'Compound',
-                          style: GoogleFonts.ibmPlexSans(
+                          style: GoogleFonts.inter(
                             fontSize: 11,
                             fontWeight: FontWeight.w500,
                             color: Colors.deepPurple,
@@ -308,7 +308,7 @@ class _SubstitutionCard extends StatelessWidget {
                 if (substitution.notes != null)
                   Text(
                     substitution.notes!,
-                    style: GoogleFonts.ibmPlexSans(
+                    style: GoogleFonts.inter(
                       fontSize: 12,
                       color: theme.colorScheme.onSurfaceVariant,
                       fontStyle: FontStyle.italic,
@@ -339,9 +339,9 @@ class _SubstitutionCard extends StatelessWidget {
 
   Color _getDifficultyColor(String difficulty) {
     switch (difficulty.toLowerCase()) {
-      case 'beginner': return const Color(0xFF007A33);
-      case 'intermediate': return const Color(0xFFB8860B);
-      case 'advanced': return const Color(0xFFC62828);
+      case 'beginner': return AppTheme.primaryGreen;
+      case 'intermediate': return AppTheme.ember;
+      case 'advanced': return AppTheme.pulse;
       default: return Colors.grey;
     }
   }
@@ -356,11 +356,11 @@ class _MatchBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color color;
     if (percent >= 90) {
-      color = const Color(0xFF007A33);
+      color = AppTheme.primaryGreen;
     } else if (percent >= 75) {
-      color = const Color(0xFFB8860B);
+      color = AppTheme.ember;
     } else {
-      color = const Color(0xFFC62828);
+      color = AppTheme.pulse;
     }
 
     return Container(
@@ -371,7 +371,7 @@ class _MatchBadge extends StatelessWidget {
       ),
       child: Text(
         '$percent% match',
-        style: GoogleFonts.jetBrainsMono(
+        style: GoogleFonts.oswald(
           fontSize: 10,
           fontWeight: FontWeight.w700,
           color: color,

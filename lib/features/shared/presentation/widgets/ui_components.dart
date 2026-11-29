@@ -83,7 +83,7 @@ class EyebrowPill extends StatelessWidget {
           ],
           Text(
             label,
-            style: GoogleFonts.ibmPlexSans(
+            style: GoogleFonts.inter(
               fontSize: 10,
               fontWeight: FontWeight.w600,
               letterSpacing: 0.5,
@@ -151,7 +151,7 @@ class DataCard extends StatelessWidget {
     final theme = Theme.of(context);
     final effectiveColor = color ?? theme.cardTheme.color ?? theme.colorScheme.surface;
     final effectiveBorderColor = borderColor ?? theme.colorScheme.outlineVariant;
-    final effectiveRadius = borderRadius ?? BorderRadius.circular(AppTheme.radiusMd);
+    final effectiveRadius = borderRadius ?? BorderRadius.circular(AppTheme.radiusLg);
     final effectiveElevation = elevation ?? (Theme.of(context).isDark ? 0 : 0);
     final cardPadding = dense
         ? const EdgeInsets.all(AppTheme.space3)
@@ -176,7 +176,18 @@ class DataCard extends StatelessWidget {
     final decoratedCard = Container(
       margin: margin,
       decoration: BoxDecoration(
-        color: effectiveColor,
+        // color and gradient are mutually exclusive in BoxDecoration
+        color: color == null && theme.isDark ? null : effectiveColor,
+        gradient: color == null && theme.isDark
+            ? LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color.lerp(effectiveColor, Colors.white, 0.035)!,
+                  effectiveColor,
+                ],
+              )
+            : null,
         borderRadius: effectiveRadius,
         border: Border.all(color: effectiveBorderColor, width: 1),
         boxShadow: effectiveElevation > 0
@@ -252,19 +263,13 @@ class SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final titleStyle = dense
-        ? GoogleFonts.spaceGrotesk(
-            fontSize: 20,
-            fontWeight: FontWeight.w500,
-            color: theme.colorScheme.onSurface,
-            height: 1.3,
-          )
-        : GoogleFonts.spaceGrotesk(
-            fontSize: 24,
-            fontWeight: FontWeight.w500,
-            color: theme.colorScheme.onSurface,
-            height: 1.25,
-          );
+    final titleStyle = GoogleFonts.bebasNeue(
+      fontSize: dense ? 22 : 28,
+      letterSpacing: 1.4,
+      color: theme.colorScheme.onSurface,
+      height: 1.05,
+    );
+    final accent = theme.isDark ? AppTheme.volt : AppTheme.blaze;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -282,12 +287,30 @@ class SectionHeader extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(title, style: titleStyle),
+                  Row(
+                    children: [
+                      // Slanted volt "power bar" accent
+                      Transform(
+                        transform: Matrix4.skewX(-0.35),
+                        child: Container(
+                          width: 5,
+                          height: dense ? 18 : 22,
+                          decoration: BoxDecoration(
+                            color: accent,
+                            borderRadius: BorderRadius.circular(1),
+                            boxShadow: theme.isDark ? AppTheme.glow(accent, strength: 0.6, blur: 10) : null,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Flexible(child: Text(title, style: titleStyle)),
+                    ],
+                  ),
                   if (subtitle != null) ...[
                     SizedBox(height: dense ? 2 : 4),
                     Text(
                       subtitle!,
-                      style: GoogleFonts.ibmPlexSans(
+                      style: GoogleFonts.inter(
                         fontSize: dense ? 12 : 14,
                         fontWeight: FontWeight.w400,
                         letterSpacing: 0.25,
@@ -377,7 +400,7 @@ class MetricPill extends StatelessWidget {
               Text(
                 label,
                 style: labelStyle ??
-                    GoogleFonts.ibmPlexSans(
+                    GoogleFonts.inter(
                       fontSize: dense ? 9 : 10,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0.5,
@@ -578,7 +601,7 @@ class LabeledDivider extends StatelessWidget {
           padding: labelPadding ?? const EdgeInsets.symmetric(horizontal: AppTheme.space3),
           child: Text(
             label!,
-            style: GoogleFonts.ibmPlexSans(
+            style: GoogleFonts.inter(
               fontSize: 10,
               fontWeight: FontWeight.w600,
               letterSpacing: 0.5,
@@ -642,7 +665,7 @@ class EmptyState extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: GoogleFonts.spaceGrotesk(
+              style: GoogleFonts.bebasNeue(
                 fontSize: 20,
                 fontWeight: FontWeight.w500,
                 color: theme.colorScheme.onSurface,
@@ -654,7 +677,7 @@ class EmptyState extends StatelessWidget {
               Text(
                 message!,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.ibmPlexSans(
+                style: GoogleFonts.inter(
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
                   color: theme.colorScheme.onSurfaceVariant,
@@ -1013,7 +1036,7 @@ class Badge extends StatelessWidget {
           ],
           Text(
             label,
-            style: GoogleFonts.ibmPlexSans(
+            style: GoogleFonts.inter(
               fontSize: 10,
               fontWeight: FontWeight.w600,
               letterSpacing: 0.3,
@@ -1072,7 +1095,7 @@ class Avatar extends StatelessWidget {
           : initials != null
               ? Text(
                   initials!,
-                  style: GoogleFonts.ibmPlexSans(
+                  style: GoogleFonts.inter(
                     fontSize: size * 0.38,
                     fontWeight: FontWeight.w600,
                     color: textColor,
@@ -1138,7 +1161,7 @@ class ActionChip extends StatelessWidget {
               ],
               Text(
                 label,
-                style: GoogleFonts.ibmPlexSans(
+                style: GoogleFonts.inter(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0.2,
@@ -1209,7 +1232,7 @@ class DataChip extends StatelessWidget {
               ],
               Text(
                 label,
-                style: GoogleFonts.ibmPlexSans(
+                style: GoogleFonts.inter(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0.2,
@@ -1283,7 +1306,7 @@ class QuickActionButton extends StatelessWidget {
               Text(
                 label,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.ibmPlexSans(
+                style: GoogleFonts.inter(
                   fontSize: dense ? 11 : 12,
                   fontWeight: FontWeight.w600,
                   height: 1.3,

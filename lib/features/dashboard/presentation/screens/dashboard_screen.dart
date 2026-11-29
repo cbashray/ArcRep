@@ -15,8 +15,10 @@ import '../../../workouts/presentation/providers/workout_providers.dart'
     show workoutsProvider, streakProvider;
 import '../providers/dashboard_providers.dart';
 import '../../../../features/shared/presentation/widgets/ui_components_export.dart';
+import '../../../../features/shared/presentation/widgets/energy_widgets.dart';
 
-/// Dashboard Screen — Aggregated fitness overview with high information density
+/// Dashboard Screen — "the arena": hero energy ring, battle-cry greeting,
+/// one-tap workout launch and punchy stat tiles.
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
 
@@ -24,292 +26,298 @@ class DashboardScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final authState = ref.watch(authNotifierProvider).valueOrNull;
     final user = authState?.user;
-    final theme = Theme.of(context);
 
     final firstName = (user is UserEntity && user.name.isNotEmpty)
         ? user.name.split(' ').first
         : 'Athlete';
 
     return Scaffold(
-      appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Good ${_timeOfDayGreeting()}, $firstName',
-              style: GoogleFonts.spaceGrotesk(
-                fontSize: 20,
-                fontWeight: FontWeight.w500,
-                color: theme.colorScheme.onSurface,
-              ),
-            ),
-            Text(
-              'Ready to train?',
-              style: GoogleFonts.ibmPlexSans(
-                fontSize: 12,
-                fontWeight: FontWeight.w400,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ],
-        ),
-        toolbarHeight: 56,
-        actions: [
-          IconButton(
-            icon: Icon(Icons.settings_outlined, size: 22, color: theme.colorScheme.onSurfaceVariant),
-            tooltip: 'Settings',
-            onPressed: () => context.pushNamed('settings'),
-          ),
-        ],
-      ),
-      body: RefreshIndicator(
-        onRefresh: () async {
-          ref.invalidate(todayWorkoutSummaryProvider);
-          ref.invalidate(todayProgressProvider);
-          ref.invalidate(weeklyActivityProvider);
-          ref.invalidate(streakProvider);
-        },
-        child: CustomScrollView(
-          slivers: [
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(AppTheme.space4, AppTheme.space3, AppTheme.space4, AppTheme.space6),
-              sliver: SliverList.list(
-                children: [
-                  // ── Today's Progress: Progress Ring + 3 Metric Pills ────────────────────
-                  SectionHeader(title: "Today's Progress", trailing: const _ProgressRingWrapper()),
-                  const SizedBox(height: AppTheme.space3),
-                  const _TodayProgressCard(),
-                  const SizedBox(height: AppTheme.space6),
+      body: SafeArea(
+        bottom: false,
+        child: RefreshIndicator(
+          color: AppTheme.volt,
+          onRefresh: () async {
+            ref.invalidate(todayWorkoutSummaryProvider);
+            ref.invalidate(todayProgressProvider);
+            ref.invalidate(weeklyActivityProvider);
+            ref.invalidate(streakProvider);
+          },
+          child: CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(
+                    AppTheme.space4, AppTheme.space3, AppTheme.space4, AppTheme.space8),
+                sliver: SliverList.list(
+                  children: [
+                    EnergyEntrance(child: _GreetingHeader(firstName: firstName)),
+                    const SizedBox(height: AppTheme.space5),
 
-                  // ── Quick-Start Workout Buttons ────────────────────────────────────────
-                  SectionHeader(title: 'Quick Actions'),
-                  const SizedBox(height: AppTheme.space3),
-                  const _QuickStartWorkoutButtons(),
-                  const SizedBox(height: AppTheme.space6),
-
-                  // ── Feature Shortcuts Grid (3-column) ──────────────────────────────────
-                  SectionHeader(title: 'Shortcuts'),
-                  const SizedBox(height: AppTheme.space3),
-                  const _FeatureShortcutsGrid(),
-                  const SizedBox(height: AppTheme.space6),
-
-                  // ── Weekly Activity Bar Chart ─────────────────────────────────────────
-                  SectionHeader(title: 'Weekly Activity'),
-                  const SizedBox(height: AppTheme.space3),
-                  const _WeeklyActivityChart(),
-                  const SizedBox(height: AppTheme.space6),
-
-                  // ── Inline Stats Row ───────────────────────────────────────────────────
-                  SectionHeader(
-                    title: 'Progress & Analytics',
-                    trailing: TextButton(
-                      onPressed: () => context.pushNamed('progress'),
-                      child: Text('View all'),
+                    // ── Today's Progress hero ──────────────────────────────
+                    const EnergyEntrance(
+                      index: 1,
+                      child: SectionHeader(title: "Today's Progress"),
                     ),
-                  ),
-                  const SizedBox(height: AppTheme.space3),
-                  _ProgressDashboardCard(onTap: () => context.pushNamed('progress')),
-                  const SizedBox(height: AppTheme.space6),
-                ],
+                    const SizedBox(height: AppTheme.space3),
+                    const EnergyEntrance(index: 1, child: _TodayHeroCard()),
+                    const SizedBox(height: AppTheme.space4),
+                    EnergyEntrance(
+                      index: 2,
+                      child: VoltButton.fire(
+                        label: 'Start Workout',
+                        icon: Icons.bolt_rounded,
+                        pulse: true,
+                        onPressed: () => context.goNamed('workoutTemplates'),
+                      ),
+                    ),
+                    const SizedBox(height: AppTheme.space6),
+
+                    // ── Quick-Start Workout Buttons ────────────────────────
+                    const EnergyEntrance(index: 3, child: SectionHeader(title: 'Quick Actions')),
+                    const SizedBox(height: AppTheme.space3),
+                    const EnergyEntrance(index: 3, child: _QuickStartWorkoutButtons()),
+                    const SizedBox(height: AppTheme.space6),
+
+                    // ── Weekly Activity Bar Chart ──────────────────────────
+                    const SectionHeader(title: 'Weekly Activity'),
+                    const SizedBox(height: AppTheme.space3),
+                    const _WeeklyActivityChart(),
+                    const SizedBox(height: AppTheme.space6),
+
+                    // ── Inline Stats Row ───────────────────────────────────
+                    SectionHeader(
+                      title: 'Progress & Analytics',
+                      trailing: TextButton(
+                        onPressed: () => context.pushNamed('progress'),
+                        child: const Text('View all'),
+                      ),
+                    ),
+                    const SizedBox(height: AppTheme.space3),
+                    _ProgressDashboardCard(onTap: () => context.pushNamed('progress')),
+                  ],
+                ),
               ),
-            ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// GREETING HEADER — battle cry + name + streak flame
+// ══════════════════════════════════════════════════════════════════════════════
+
+class _GreetingHeader extends ConsumerWidget {
+  final String firstName;
+  const _GreetingHeader({required this.firstName});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final streak = ref.watch(streakProvider).valueOrNull ?? 0;
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                Motivation.battleCry().toUpperCase(),
+                style: GoogleFonts.inter(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 2.4,
+                  color: isDark ? AppTheme.volt : AppTheme.voltInk,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                "Let's go, $firstName",
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.display(40, color: theme.colorScheme.onSurface),
+              ),
+            ],
+          ),
+        ),
+        if (streak > 0) ...[
+          _StreakFlame(streak: streak),
+          const SizedBox(width: AppTheme.space2),
+        ],
+        IconButton.filledTonal(
+          icon: const Icon(Icons.settings_outlined, size: 22),
+          tooltip: 'Settings',
+          style: IconButton.styleFrom(
+            backgroundColor: theme.colorScheme.surfaceContainerHigh,
+            foregroundColor: theme.colorScheme.onSurface,
+          ),
+          onPressed: () => context.pushNamed('settings'),
+        ),
+      ],
+    );
+  }
+}
+
+class _StreakFlame extends StatelessWidget {
+  final int streak;
+  const _StreakFlame({required this.streak});
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: '$streak day streak',
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        decoration: BoxDecoration(
+          gradient: AppTheme.fireGradient,
+          borderRadius: BorderRadius.circular(AppTheme.radiusFull),
+          boxShadow: AppTheme.glow(AppTheme.blaze, strength: 0.35, blur: 14),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.local_fire_department_rounded, size: 18, color: Colors.white),
+            const SizedBox(width: 2),
+            Text('$streak', style: AppTheme.stat(16, color: Colors.white)),
           ],
         ),
       ),
     );
   }
-
-  String _timeOfDayGreeting() {
-    final hour = DateTime.now().hour;
-    if (hour < 12) return 'Morning';
-    if (hour < 17) return 'Afternoon';
-    return 'Evening';
-  }
 }
 
-// ══════════════════════════════════════════════════════════════════════════════════════
-// PROGRESS RING WRAPPER - Hero metric in app bar area
-// ══════════════════════════════════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════════════════════════════════
+// TODAY HERO CARD — energy ring + quote + stat tiles
+// ══════════════════════════════════════════════════════════════════════════════
 
-class _ProgressRingWrapper extends ConsumerWidget {
-  const _ProgressRingWrapper();
+class _TodayHeroCard extends ConsumerWidget {
+  const _TodayHeroCard();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final progressAsync = ref.watch(todayProgressProvider);
-    final progress = progressAsync.valueOrNull ?? 0.0;
     final theme = Theme.of(context);
-
-    return SizedBox(
-      width: 48,
-      height: 48,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          SizedBox(
-            width: 48,
-            height: 48,
-            child: CircularProgressIndicator(
-              value: 1.0,
-              strokeWidth: 4,
-              backgroundColor: theme.colorScheme.surfaceContainerHighest,
-              valueColor: AlwaysStoppedAnimation<Color>(theme.colorScheme.primaryContainer),
-              strokeCap: StrokeCap.round,
-            ),
-          ),
-          SizedBox(
-            width: 48,
-            height: 48,
-            child: CircularProgressIndicator(
-              value: progress,
-              strokeWidth: 4,
-              backgroundColor: Colors.transparent,
-              valueColor: AlwaysStoppedAnimation<Color>(theme.colorScheme.primary),
-              strokeCap: StrokeCap.round,
-            ),
-          ),
-          Text(
-            '${(progress * 100).round()}%',
-            style: context.dataTextTheme.displaySmall?.copyWith(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: theme.colorScheme.onSurface,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ═══════════════════════════════════════════════════════════════════════════════════════
-// TODAY'S PROGRESS CARD - Progress ring (100px) + 3 metric pills horizontal scroll
-// ══════════════════════════════════════════════════════════════════════════════════════
-
-class _TodayProgressCard extends ConsumerWidget {
-  const _TodayProgressCard();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final progressAsync = ref.watch(todayProgressProvider);
-    final workoutAsync = ref.watch(todayWorkoutSummaryProvider);
-    final streakAsync = ref.watch(streakProvider);
-    final theme = Theme.of(context);
-
-    final progress = progressAsync.valueOrNull ?? 0.0;
-    final workout = workoutAsync.valueOrNull;
-    final streak = streakAsync.valueOrNull ?? 0;
+    final isDark = theme.brightness == Brightness.dark;
+    final progress = ref.watch(todayProgressProvider).valueOrNull ?? 0.0;
+    final workout = ref.watch(todayWorkoutSummaryProvider).valueOrNull;
+    final streak = ref.watch(streakProvider).valueOrNull ?? 0;
 
     final workoutCount = workout?.workoutCount ?? 0;
     final workoutMinutes = workout?.totalDurationMinutes ?? 0.0;
     final workoutCalories = workout?.totalCaloriesBurned ?? 0.0;
+    final calories = workoutCalories > 0 ? workoutCalories : (workoutCount > 0 ? 45.0 : 0.0);
 
-    // Format workout display
-    String workoutValue;
-    if (workoutCount > 0) {
-      if (workoutMinutes >= 1.0) {
-        workoutValue = '${workoutMinutes.round()} min';
-      } else {
-        workoutValue = '< 1 min';
-      }
-    } else {
-      workoutValue = '—';
-    }
+    final fg = isDark ? AppTheme.darkOnSurface : theme.colorScheme.onSurface;
+    final fgMuted = isDark ? AppTheme.darkOnSurfaceVariant : theme.colorScheme.onSurfaceVariant;
 
-    // Format calories display
-    final String caloriesValue = workoutCalories > 0
-        ? '${workoutCalories.round()} kcal'
-        : (workoutCount > 0 ? '45 kcal' : '—');
-
-    return DataCard(
+    return Container(
+      decoration: BoxDecoration(
+        gradient: isDark
+            ? AppTheme.arenaGradient
+            : const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xFFF7FFE0), Colors.white],
+              ),
+        borderRadius: BorderRadius.circular(AppTheme.radiusXl),
+        border: Border.all(
+          color: isDark ? AppTheme.volt.withValues(alpha: 0.22) : theme.colorScheme.outlineVariant,
+        ),
+      ),
+      padding: const EdgeInsets.all(AppTheme.space5),
       child: Column(
         children: [
-          // Progress Ring + Metric Pills Row
           Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // Progress Ring (100px)
-              SizedBox(
-                width: 100,
-                height: 100,
-                child: Stack(
-                  alignment: Alignment.center,
+              EnergyRing(
+                progress: progress,
+                size: 132,
+                stroke: 13,
+                trackColor: isDark ? Colors.white.withValues(alpha: 0.07) : null,
+                center: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    SizedBox(
-                      width: 100,
-                      height: 100,
-                      child: CircularProgressIndicator(
-                        value: 1.0,
-                        strokeWidth: 8,
-                        backgroundColor: theme.colorScheme.surfaceContainerHighest,
-                        valueColor: AlwaysStoppedAnimation<Color>(theme.colorScheme.primaryContainer),
-                        strokeCap: StrokeCap.round,
-                      ),
+                    AnimatedCount(
+                      value: progress * 100,
+                      suffix: '%',
+                      style: AppTheme.stat(32, color: fg),
                     ),
-                    SizedBox(
-                      width: 100,
-                      height: 100,
-                      child: CircularProgressIndicator(
-                        value: progress,
-                        strokeWidth: 8,
-                        backgroundColor: Colors.transparent,
-                        valueColor: AlwaysStoppedAnimation<Color>(theme.colorScheme.primary),
-                        strokeCap: StrokeCap.round,
+                    Text(
+                      'COMPLETE',
+                      style: GoogleFonts.inter(
+                        fontSize: 9,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.6,
+                        color: fgMuted,
                       ),
-                    ),
-                    Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          '${(progress * 100).round()}%',
-                          style: context.dataTextTheme.displayLarge?.copyWith(
-                            fontSize: 28,
-                            fontWeight: FontWeight.w700,
-                            color: theme.colorScheme.onSurface,
-                          ),
-                        ),
-                        Text(
-                          'Complete',
-                          style: GoogleFonts.ibmPlexSans(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w500,
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
                     ),
                   ],
                 ),
               ),
               const SizedBox(width: AppTheme.space4),
-              // 3 Metric Pills - Horizontal scroll
               Expanded(
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: [
-                      _MetricPill(
-                        icon: Icons.fitness_center_rounded,
-                        label: 'Workout',
-                        value: workoutValue,
-                        color: theme.colorScheme.primary,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.format_quote_rounded,
+                        color: isDark ? AppTheme.volt : AppTheme.voltInk, size: 26),
+                    Text(
+                      Motivation.ofTheDay(),
+                      style: AppTheme.display(26, color: fg, letterSpacing: 0.6)
+                          .copyWith(height: 1.05),
+                    ),
+                    const SizedBox(height: AppTheme.space2),
+                    Text(
+                      progress >= 1
+                          ? 'Goal crushed. Beast mode.'
+                          : progress > 0
+                              ? 'Keep the momentum going.'
+                              : 'Your session is waiting.',
+                      style: GoogleFonts.inter(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: fgMuted,
                       ),
-                      const SizedBox(width: AppTheme.space3),
-                      _MetricPill(
-                        icon: Icons.local_fire_department_rounded,
-                        label: 'Calories',
-                        value: caloriesValue,
-                        color: theme.colorScheme.tertiary,
-                      ),
-                      const SizedBox(width: AppTheme.space3),
-                      _MetricPill(
-                        icon: Icons.bolt_rounded,
-                        label: 'Streak',
-                        value: streak > 0 ? '$streak day${streak > 1 ? 's' : ''}' : '—',
-                        color: theme.colorScheme.secondary,
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppTheme.space5),
+          Row(
+            children: [
+              Expanded(
+                child: _HeroStat(
+                  icon: Icons.timer_rounded,
+                  label: 'Workout',
+                  value: workoutCount > 0 ? workoutMinutes : null,
+                  suffix: ' min',
+                  emptyLabel: workoutCount > 0 ? '< 1 min' : '—',
+                  color: AppTheme.volt,
+                ),
+              ),
+              const SizedBox(width: AppTheme.space2),
+              Expanded(
+                child: _HeroStat(
+                  icon: Icons.local_fire_department_rounded,
+                  label: 'Calories',
+                  value: calories > 0 ? calories : null,
+                  suffix: ' kcal',
+                  color: AppTheme.blaze,
+                ),
+              ),
+              const SizedBox(width: AppTheme.space2),
+              Expanded(
+                child: _HeroStat(
+                  icon: Icons.bolt_rounded,
+                  label: 'Streak',
+                  value: streak > 0 ? streak.toDouble() : null,
+                  suffix: streak == 1 ? ' day' : ' days',
+                  color: AppTheme.ember,
                 ),
               ),
             ],
@@ -320,54 +328,59 @@ class _TodayProgressCard extends ConsumerWidget {
   }
 }
 
-class _MetricPill extends StatelessWidget {
+class _HeroStat extends StatelessWidget {
   final IconData icon;
   final String label;
-  final String value;
+  final double? value;
+  final String suffix;
+  final String emptyLabel;
   final Color color;
 
-  const _MetricPill({
+  const _HeroStat({
     required this.icon,
     required this.label,
     required this.value,
+    required this.suffix,
     required this.color,
+    this.emptyLabel = '—',
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final fg = isDark ? AppTheme.darkOnSurface : theme.colorScheme.onSurface;
+    final v = value;
+    final showValue = v != null && v >= 1;
+
     return Container(
-      width: 100,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
+        color: isDark ? Colors.black.withValues(alpha: 0.35) : color.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(AppTheme.radiusMd),
-        border: Border.all(color: color.withValues(alpha: 0.3), width: 1),
+        border: Border.all(color: color.withValues(alpha: isDark ? 0.28 : 0.35)),
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 20, color: color),
-          const SizedBox(height: 4),
-          Text(
-            value,
-            style: context.dataTextTheme.displayMedium?.copyWith(
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
-              color: theme.colorScheme.onSurface,
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          Icon(icon, size: 18, color: isDark ? color : Color.lerp(color, Colors.black, 0.35)),
+          const SizedBox(height: 6),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: showValue
+                ? AnimatedCount(value: v, suffix: suffix, style: AppTheme.stat(18, color: fg))
+                : Text(emptyLabel, style: AppTheme.stat(18, color: fg)),
           ),
           const SizedBox(height: 2),
           Text(
-            label,
-            style: GoogleFonts.ibmPlexSans(
-              fontSize: 10,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 0.5,
-              color: theme.colorScheme.onSurfaceVariant,
+            label.toUpperCase(),
+            style: GoogleFonts.inter(
+              fontSize: 9,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 1.2,
+              color: isDark ? AppTheme.darkOnSurfaceVariant : theme.colorScheme.onSurfaceVariant,
             ),
-            textAlign: TextAlign.center,
           ),
         ],
       ),
@@ -375,44 +388,38 @@ class _MetricPill extends StatelessWidget {
   }
 }
 
-// ══════════════════════════════════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════════════════════════════════
 // QUICK START WORKOUT BUTTONS - Push, Pull, Legs, Custom
-// ═════════════════════════════════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════════════════════════════════
 
 class _QuickStartWorkoutButtons extends StatelessWidget {
   const _QuickStartWorkoutButtons();
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    final workouts = [
+    const workouts = [
       _QuickWorkoutData(
         name: 'Push',
         icon: Icons.fitness_center_rounded,
-        color: Colors.redAccent,
-        route: 'workoutLogging',
+        gradient: AppTheme.fireGradient,
         query: {'template': 'push'},
       ),
       _QuickWorkoutData(
         name: 'Pull',
         icon: Icons.vertical_align_bottom_rounded,
-        color: Colors.blueAccent,
-        route: 'workoutLogging',
+        gradient: LinearGradient(colors: [AppTheme.surge, Color(0xFF2979FF)]),
         query: {'template': 'pull'},
       ),
       _QuickWorkoutData(
         name: 'Legs',
-        icon: Icons.downhill_skiing_rounded,
-        color: Colors.amberAccent,
-        route: 'workoutLogging',
+        icon: Icons.directions_run_rounded,
+        gradient: AppTheme.voltGradient,
         query: {'template': 'legs'},
       ),
       _QuickWorkoutData(
         name: 'Custom',
-        icon: Icons.add_circle_outline_rounded,
-        color: theme.colorScheme.primary,
-        route: 'workoutLogging',
+        icon: Icons.add_rounded,
+        gradient: LinearGradient(colors: [Color(0xFFB388FF), Color(0xFF7C4DFF)]),
         query: {'template': 'custom'},
       ),
     ];
@@ -431,15 +438,13 @@ class _QuickStartWorkoutButtons extends StatelessWidget {
 class _QuickWorkoutData {
   final String name;
   final IconData icon;
-  final Color color;
-  final String route;
+  final Gradient gradient;
   final Map<String, String> query;
 
-  _QuickWorkoutData({
+  const _QuickWorkoutData({
     required this.name,
     required this.icon,
-    required this.color,
-    required this.route,
+    required this.gradient,
     required this.query,
   });
 }
@@ -452,172 +457,36 @@ class _QuickWorkoutButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: () => context.pushNamed(data.route, queryParameters: data.query),
-        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+    final glowColor = data.gradient.colors.first;
+    return PressableScale(
+      onTap: () => context.pushNamed('workoutLogging', queryParameters: data.query),
+      child: Semantics(
+        button: true,
+        label: 'Start ${data.name} workout',
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: AppTheme.space2, vertical: AppTheme.space3),
+          padding: const EdgeInsets.symmetric(vertical: AppTheme.space4),
           decoration: BoxDecoration(
-            color: theme.cardTheme.color ?? theme.colorScheme.surface,
-            borderRadius: BorderRadius.circular(AppTheme.radiusMd),
-            border: Border.all(color: theme.colorScheme.outlineVariant, width: 1),
+            color: theme.colorScheme.surface,
+            borderRadius: BorderRadius.circular(AppTheme.radiusLg),
+            border: Border.all(color: glowColor.withValues(alpha: 0.35)),
           ),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
-                width: 44,
-                height: 44,
-                alignment: Alignment.center,
+                width: 46,
+                height: 46,
                 decoration: BoxDecoration(
-                  color: data.color.withValues(alpha: 0.12),
+                  gradient: data.gradient,
                   borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+                  boxShadow: AppTheme.glow(glowColor, strength: 0.4, blur: 16),
                 ),
-                child: Icon(data.icon, size: 22, color: data.color),
+                child: Icon(data.icon, size: 24, color: AppTheme.darkBackground),
               ),
               const SizedBox(height: AppTheme.space2),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  data.name,
-                  style: GoogleFonts.ibmPlexSans(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  maxLines: 1,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// ══════════════════════════════════════════════════════════════════════════════════════
-// FEATURE SHORTCUTS GRID - 3-column grid
-// ═════════════════════════════════════════════════════════════════════════════════════
-
-class _FeatureShortcutsGrid extends StatelessWidget {
-  const _FeatureShortcutsGrid();
-
-  @override
-  Widget build(BuildContext context) {
-    final shortcuts = [
-      _ShortcutData(
-        icon: Icons.show_chart_rounded,
-        label: 'Progress',
-        color: Colors.deepPurple,
-        route: 'progress',
-      ),
-      _ShortcutData(
-        icon: Icons.monitor_weight_outlined,
-        label: 'Body Stats',
-        color: Colors.teal,
-        route: 'bodyMetrics',
-      ),
-      _ShortcutData(
-        icon: Icons.restaurant_menu_outlined,
-        label: 'Nutrition',
-        color: Colors.deepOrange,
-        route: 'nutrition',
-      ),
-      _ShortcutData(
-        icon: Icons.emoji_events_rounded,
-        label: 'PRs',
-        color: Colors.amber,
-        route: 'personalRecords',
-      ),
-      _ShortcutData(
-        icon: Icons.flag_outlined,
-        label: 'Challenges',
-        color: Colors.deepPurpleAccent,
-        route: 'challenges',
-      ),
-      _ShortcutData(
-        icon: Icons.leaderboard_outlined,
-        label: 'Leaderboard',
-        color: Colors.blueGrey,
-        route: 'leaderboard',
-      ),
-    ];
-
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 3,
-        crossAxisSpacing: AppTheme.space3,
-        mainAxisSpacing: AppTheme.space3,
-        childAspectRatio: 1.1,
-      ),
-      itemCount: shortcuts.length,
-      itemBuilder: (context, index) => _ShortcutCard(data: shortcuts[index]),
-    );
-  }
-}
-
-class _ShortcutData {
-  final IconData icon;
-  final String label;
-  final Color color;
-  final String route;
-
-  _ShortcutData({
-    required this.icon,
-    required this.label,
-    required this.color,
-    required this.route,
-  });
-}
-
-class _ShortcutCard extends StatelessWidget {
-  final _ShortcutData data;
-
-  const _ShortcutCard({required this.data});
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: () => context.pushNamed(data.route),
-        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
-        child: Container(
-          padding: const EdgeInsets.all(AppTheme.space4),
-          decoration: BoxDecoration(
-            color: theme.cardTheme.color ?? theme.colorScheme.surface,
-            borderRadius: BorderRadius.circular(AppTheme.radiusMd),
-            border: Border.all(color: theme.colorScheme.outlineVariant, width: 1),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: data.color.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(AppTheme.radiusMd),
-                ),
-                child: Icon(data.icon, size: 22, color: data.color),
-              ),
-              const SizedBox(height: AppTheme.space3),
               Text(
-                data.label,
-                textAlign: TextAlign.center,
-                style: GoogleFonts.ibmPlexSans(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  height: 1.3,
-                ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
+                data.name,
+                maxLines: 1,
+                style: AppTheme.display(20, color: theme.colorScheme.onSurface, letterSpacing: 1.4),
               ),
             ],
           ),
@@ -647,7 +516,7 @@ class _WeeklyActivityChart extends ConsumerWidget {
             child: CircularProgressIndicator(strokeWidth: 2, color: theme.colorScheme.primary),
           ),
           error: (e, _) => Center(
-            child: Text('Error: $e', style: GoogleFonts.ibmPlexSans(color: theme.colorScheme.error, fontSize: 12)),
+            child: Text('Error: $e', style: GoogleFonts.inter(color: theme.colorScheme.error, fontSize: 12)),
           ),
           data: (days) {
             final maxDuration = days.map((d) => d.durationMinutes).fold<double>(0.0, (a, b) => math.max(a, b));
@@ -682,7 +551,7 @@ class _WeeklyActivityChart extends ConsumerWidget {
                           padding: const EdgeInsets.only(right: 8),
                           child: Text(
                             '${value.round()}',
-                            style: GoogleFonts.jetBrainsMono(
+                            style: GoogleFonts.oswald(
                               fontSize: 9,
                               fontWeight: FontWeight.w500,
                               color: theme.colorScheme.onSurfaceVariant,
@@ -706,7 +575,7 @@ class _WeeklyActivityChart extends ConsumerWidget {
                           padding: const EdgeInsets.only(top: 6),
                           child: Text(
                             days[idx].dayLabel,
-                            style: GoogleFonts.ibmPlexSans(
+                            style: GoogleFonts.inter(
                               fontSize: 10,
                               fontWeight: isToday ? FontWeight.w700 : FontWeight.w500,
                               color: isToday
@@ -726,7 +595,7 @@ class _WeeklyActivityChart extends ConsumerWidget {
                     getTooltipItem: (group, groupIdx, rod, rodIdx) {
                       return BarTooltipItem(
                         '${rod.toY.round()} min',
-                        GoogleFonts.ibmPlexSans(
+                        GoogleFonts.inter(
                           color: Colors.white,
                           fontWeight: FontWeight.w600,
                           fontSize: 11,
@@ -742,11 +611,23 @@ class _WeeklyActivityChart extends ConsumerWidget {
                       barRods: [
                         BarChartRodData(
                           toY: days[i].durationMinutes > 0 ? days[i].durationMinutes : 0,
-                          width: 16,
-                          borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
-                          color: i == days.length - 1
-                              ? theme.colorScheme.primary
-                              : theme.colorScheme.primary.withValues(alpha: 0.45),
+                          width: 18,
+                          borderRadius: const BorderRadius.vertical(top: Radius.circular(6)),
+                          // Today = fire, other days = volt energy
+                          gradient: i == days.length - 1
+                              ? const LinearGradient(
+                                  begin: Alignment.bottomCenter,
+                                  end: Alignment.topCenter,
+                                  colors: [AppTheme.blaze, AppTheme.ember],
+                                )
+                              : LinearGradient(
+                                  begin: Alignment.bottomCenter,
+                                  end: Alignment.topCenter,
+                                  colors: [
+                                    AppTheme.voltDeep.withValues(alpha: 0.55),
+                                    AppTheme.volt,
+                                  ],
+                                ),
                           backDrawRodData: BackgroundBarChartRodData(
                             show: true,
                             toY: chartMax,
@@ -823,7 +704,7 @@ class _ProgressDashboardCard extends ConsumerWidget {
                       children: [
                         Text(
                           'Performance Analytics',
-                          style: GoogleFonts.spaceGrotesk(
+                          style: GoogleFonts.bebasNeue(
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
                             color: theme.colorScheme.onSurface,
@@ -832,7 +713,7 @@ class _ProgressDashboardCard extends ConsumerWidget {
                         const SizedBox(height: 2),
                         Text(
                           'Volume, strength gains & PR history',
-                          style: GoogleFonts.ibmPlexSans(
+                          style: GoogleFonts.inter(
                             fontSize: 12,
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
@@ -930,7 +811,7 @@ class _ProgressStatPill extends StatelessWidget {
               Expanded(
                 child: Text(
                   label,
-                  style: GoogleFonts.ibmPlexSans(
+                  style: GoogleFonts.inter(
                     fontSize: 9,
                     fontWeight: FontWeight.w600,
                     letterSpacing: 0.5,

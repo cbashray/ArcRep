@@ -268,7 +268,7 @@ class _ProfileCard extends ConsumerWidget {
               children: [
                 Text(
                   userName,
-                  style: GoogleFonts.spaceGrotesk(
+                  style: GoogleFonts.bebasNeue(
                     fontSize: 20,
                     fontWeight: FontWeight.w500,
                     color: theme.colorScheme.onSurface,
@@ -277,7 +277,7 @@ class _ProfileCard extends ConsumerWidget {
                 const SizedBox(height: 2),
                 Text(
                   userEmail,
-                  style: GoogleFonts.ibmPlexSans(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -349,7 +349,7 @@ class _ProfileStat extends StatelessWidget {
               fit: BoxFit.scaleDown,
               child: Text(
                 value,
-                style: GoogleFonts.jetBrainsMono(
+                style: GoogleFonts.oswald(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
                   color: color,
@@ -360,7 +360,7 @@ class _ProfileStat extends StatelessWidget {
             const SizedBox(height: 2),
             Text(
               label,
-              style: GoogleFonts.ibmPlexSans(
+              style: GoogleFonts.inter(
                 fontSize: 10,
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0.5,
@@ -409,8 +409,8 @@ class _ThemeModeTile extends StatelessWidget {
         ),
         child: Icon(icon, size: 20, color: selected ? theme.colorScheme.primary : theme.colorScheme.onSurfaceVariant),
       ),
-      title: Text(label, style: GoogleFonts.ibmPlexSans(fontWeight: FontWeight.w500)),
-      subtitle: Text(subtitle, style: GoogleFonts.ibmPlexSans(fontSize: 12, color: theme.colorScheme.onSurfaceVariant)),
+      title: Text(label, style: GoogleFonts.inter(fontWeight: FontWeight.w500)),
+      subtitle: Text(subtitle, style: GoogleFonts.inter(fontSize: 12, color: theme.colorScheme.onSurfaceVariant)),
       trailing: selected
           ? Icon(Icons.check_circle_rounded, color: theme.colorScheme.primary, size: 22)
           : null,
@@ -449,8 +449,8 @@ class _NotificationTile extends StatelessWidget {
         ),
         child: Icon(icon, size: 20, color: theme.colorScheme.primary),
       ),
-      title: Text(title, style: GoogleFonts.ibmPlexSans(fontWeight: FontWeight.w500)),
-      subtitle: Text(subtitle, style: GoogleFonts.ibmPlexSans(fontSize: 12, color: theme.colorScheme.onSurfaceVariant)),
+      title: Text(title, style: GoogleFonts.inter(fontWeight: FontWeight.w500)),
+      subtitle: Text(subtitle, style: GoogleFonts.inter(fontSize: 12, color: theme.colorScheme.onSurfaceVariant)),
       trailing: trailing,
       onTap: onTap,
       contentPadding: const EdgeInsets.symmetric(horizontal: AppTheme.space2),
@@ -489,8 +489,8 @@ class _SettingsTile extends StatelessWidget {
         ),
         child: Icon(icon, size: 20, color: theme.colorScheme.primary),
       ),
-      title: Text(title, style: GoogleFonts.ibmPlexSans(fontWeight: FontWeight.w500, color: titleColor)),
-      subtitle: Text(subtitle, style: GoogleFonts.ibmPlexSans(fontSize: 12, color: theme.colorScheme.onSurfaceVariant)),
+      title: Text(title, style: GoogleFonts.inter(fontWeight: FontWeight.w500, color: titleColor)),
+      subtitle: Text(subtitle, style: GoogleFonts.inter(fontSize: 12, color: theme.colorScheme.onSurfaceVariant)),
       trailing: trailing,
       onTap: onTap,
       contentPadding: const EdgeInsets.symmetric(horizontal: AppTheme.space2),
@@ -571,7 +571,7 @@ class _EditProfileSheetState extends ConsumerState<_EditProfileSheet> {
               padding: const EdgeInsets.fromLTRB(AppTheme.space4, AppTheme.space3, AppTheme.space4, AppTheme.space2),
               child: Row(
                 children: [
-                  Text('Edit Profile', style: GoogleFonts.spaceGrotesk(fontSize: 20, fontWeight: FontWeight.w500)),
+                  Text('Edit Profile', style: GoogleFonts.bebasNeue(fontSize: 20, fontWeight: FontWeight.w500)),
                   const Spacer(),
                   IconButton(icon: Icon(Icons.close_rounded, size: 22, color: theme.colorScheme.onSurfaceVariant), onPressed: () => Navigator.pop(context)),
                 ],
@@ -587,7 +587,7 @@ class _EditProfileSheetState extends ConsumerState<_EditProfileSheet> {
                   Center(
                     child: Column(
                       children: [
-                        Text('Choose Avatar', style: GoogleFonts.spaceGrotesk(fontSize: 16, fontWeight: FontWeight.w500)),
+                        Text('Choose Avatar', style: GoogleFonts.bebasNeue(fontSize: 16, fontWeight: FontWeight.w500)),
                         const SizedBox(height: AppTheme.space3),
                         Wrap(
                           spacing: AppTheme.space2,

@@ -36,7 +36,7 @@ class WorkoutScreen extends ConsumerWidget {
       body: templatesAsync.when(
         loading: () => Center(child: CircularProgressIndicator(color: theme.colorScheme.primary)),
         error: (e, _) => Center(
-          child: Text('Error: $e', style: GoogleFonts.ibmPlexSans(color: theme.colorScheme.error)),
+          child: Text('Error: $e', style: GoogleFonts.inter(color: theme.colorScheme.error)),
         ),
         data: (templates) {
           final builtIn = templates.where((t) => t.isBuiltIn).toList();
@@ -71,7 +71,7 @@ class WorkoutScreen extends ConsumerWidget {
                       const SizedBox(height: AppTheme.space3),
                       Text(
                         'No custom templates yet',
-                        style: GoogleFonts.spaceGrotesk(
+                        style: GoogleFonts.bebasNeue(
                           fontSize: 18,
                           fontWeight: FontWeight.w500,
                           color: theme.colorScheme.onSurface,
@@ -80,7 +80,7 @@ class WorkoutScreen extends ConsumerWidget {
                       const SizedBox(height: AppTheme.space2),
                       Text(
                         'Create your own workout template',
-                        style: GoogleFonts.ibmPlexSans(
+                        style: GoogleFonts.inter(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ),
@@ -205,7 +205,7 @@ class _TemplateCard extends ConsumerWidget {
                   children: [
                     Text(
                       template.name,
-                      style: GoogleFonts.ibmPlexSans(
+                      style: GoogleFonts.inter(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
                       ),
@@ -227,7 +227,7 @@ class _TemplateCard extends ConsumerWidget {
                     const SizedBox(width: 4),
                     Text(
                       '${template.exerciseCount} exercises',
-                      style: GoogleFonts.ibmPlexSans(
+                      style: GoogleFonts.inter(
                         fontSize: 12,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -239,7 +239,7 @@ class _TemplateCard extends ConsumerWidget {
                       template.estimatedDuration > 0
                           ? '${template.estimatedDuration} min'
                           : '— min',
-                      style: GoogleFonts.ibmPlexSans(
+                      style: GoogleFonts.inter(
                         fontSize: 12,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -361,7 +361,7 @@ class _AiWorkoutGeneratorState extends ConsumerState<_AiWorkoutGenerator> {
                   children: [
                     Text(
                       'Generate Custom Workout',
-                      style: GoogleFonts.spaceGrotesk(
+                      style: GoogleFonts.bebasNeue(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
                         color: theme.colorScheme.onSurface,
@@ -370,7 +370,7 @@ class _AiWorkoutGeneratorState extends ConsumerState<_AiWorkoutGenerator> {
                     const SizedBox(height: 4),
                     Text(
                       'Tell ArcFit your setup and goals — get a tailored workout instantly',
-                      style: GoogleFonts.ibmPlexSans(
+                      style: GoogleFonts.inter(
                         fontSize: 13,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -385,7 +385,7 @@ class _AiWorkoutGeneratorState extends ConsumerState<_AiWorkoutGenerator> {
           // Equipment Selector
           Text(
             'Available Equipment',
-            style: GoogleFonts.ibmPlexSans(
+            style: GoogleFonts.inter(
               fontSize: 13,
               fontWeight: FontWeight.w600,
               color: theme.colorScheme.onSurface,
@@ -413,7 +413,7 @@ class _AiWorkoutGeneratorState extends ConsumerState<_AiWorkoutGenerator> {
                   children: [
                     Text(
                       'Duration (minutes)',
-                      style: GoogleFonts.ibmPlexSans(
+                      style: GoogleFonts.inter(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: theme.colorScheme.onSurface,
@@ -439,7 +439,7 @@ class _AiWorkoutGeneratorState extends ConsumerState<_AiWorkoutGenerator> {
                   children: [
                     Text(
                       'Primary Goal',
-                      style: GoogleFonts.ibmPlexSans(
+                      style: GoogleFonts.inter(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: theme.colorScheme.onSurface,
@@ -448,11 +448,11 @@ class _AiWorkoutGeneratorState extends ConsumerState<_AiWorkoutGenerator> {
                     const SizedBox(height: AppTheme.space2),
                     DropdownButtonFormField<String>(
                       initialValue: _selectedGoal,
-                      hint: Text('Select goal', style: GoogleFonts.ibmPlexSans(color: theme.colorScheme.onSurfaceVariant)),
+                      hint: Text('Select goal', style: GoogleFonts.inter(color: theme.colorScheme.onSurfaceVariant)),
                       isExpanded: true,
                       items: _goalOptions.map((g) => DropdownMenuItem(
                         value: g,
-                        child: Text(g, style: GoogleFonts.ibmPlexSans(fontSize: 13)),
+                        child: Text(g, style: GoogleFonts.inter(fontSize: 13)),
                       )).toList(),
                       onChanged: (v) => setState(() => _selectedGoal = v),
                       decoration: InputDecoration(
@@ -560,7 +560,7 @@ class _CreateTemplateSheetState extends ConsumerState<_CreateTemplateSheet> {
                   const SizedBox(height: AppTheme.space3),
                   Row(
                     children: [
-                      Text('Create Template', style: GoogleFonts.spaceGrotesk(fontSize: 20, fontWeight: FontWeight.w500)),
+                      Text('Create Template', style: GoogleFonts.bebasNeue(fontSize: 20, fontWeight: FontWeight.w500)),
                       const Spacer(),
                       IconButton(icon: Icon(Icons.close_rounded, size: 22, color: theme.colorScheme.onSurfaceVariant), onPressed: () => Navigator.pop(context)),
                     ],
@@ -587,7 +587,7 @@ class _CreateTemplateSheetState extends ConsumerState<_CreateTemplateSheet> {
                 children: [
                   Row(
                     children: [
-                      Text('Exercises', style: GoogleFonts.spaceGrotesk(fontSize: 18, fontWeight: FontWeight.w500)),
+                      Text('Exercises', style: GoogleFonts.bebasNeue(fontSize: 18, fontWeight: FontWeight.w500)),
                       const Spacer(),
                       TextButton.icon(onPressed: _addExercise, icon: const Icon(Icons.add_rounded, size: 18), label: const Text('Add Exercise')),
                     ],
@@ -601,9 +601,9 @@ class _CreateTemplateSheetState extends ConsumerState<_CreateTemplateSheet> {
                           children: [
                             Icon(Icons.fitness_center_outlined, size: 48, color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.5)),
                             const SizedBox(height: AppTheme.space3),
-                            Text('No exercises yet', style: GoogleFonts.spaceGrotesk(fontSize: 18, fontWeight: FontWeight.w500)),
+                            Text('No exercises yet', style: GoogleFonts.bebasNeue(fontSize: 18, fontWeight: FontWeight.w500)),
                             const SizedBox(height: AppTheme.space2),
-                            Text('Tap "Add Exercise" to get started', style: GoogleFonts.ibmPlexSans(color: theme.colorScheme.onSurfaceVariant)),
+                            Text('Tap "Add Exercise" to get started', style: GoogleFonts.inter(color: theme.colorScheme.onSurfaceVariant)),
                           ],
                         ),
                       ),
@@ -692,7 +692,7 @@ class _AddExerciseToTemplateSheetState extends ConsumerState<_AddExerciseToTempl
                   const SizedBox(height: AppTheme.space3),
                   Row(
                     children: [
-                      Text('Add Exercise', style: GoogleFonts.spaceGrotesk(fontSize: 20, fontWeight: FontWeight.w500)),
+                      Text('Add Exercise', style: GoogleFonts.bebasNeue(fontSize: 20, fontWeight: FontWeight.w500)),
                       const Spacer(),
                       IconButton(icon: Icon(Icons.close_rounded, size: 22, color: theme.colorScheme.onSurfaceVariant), onPressed: () => Navigator.pop(context)),
                     ],
@@ -716,8 +716,8 @@ class _AddExerciseToTemplateSheetState extends ConsumerState<_AddExerciseToTempl
                       .where((e) => e.name.toLowerCase().contains(_query))
                       .map((e) => ListTile(
                         leading: Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, borderRadius: BorderRadius.circular(AppTheme.radiusSm)), child: Icon(Icons.fitness_center_rounded, size: 20, color: theme.colorScheme.primary)),
-                        title: Text(e.name, style: GoogleFonts.ibmPlexSans(fontSize: 14, fontWeight: FontWeight.w500)),
-                        subtitle: Text('${e.muscleGroup} • ${e.equipment}', style: GoogleFonts.ibmPlexSans(fontSize: 12, color: theme.colorScheme.onSurfaceVariant)),
+                        title: Text(e.name, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w500)),
+                        subtitle: Text('${e.muscleGroup} • ${e.equipment}', style: GoogleFonts.inter(fontSize: 12, color: theme.colorScheme.onSurfaceVariant)),
                         onTap: () {
                           widget.onAdd(_DraftExercise(name: e.name, muscleGroup: e.muscleGroup, sets: 3, reps: 10));
                           Navigator.pop(context);
@@ -783,16 +783,16 @@ class _DraftTemplateExerciseTile extends StatelessWidget {
             height: 28,
             alignment: Alignment.center,
             decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, borderRadius: BorderRadius.circular(AppTheme.radiusSm)),
-            child: Text('${index + 1}', style: GoogleFonts.jetBrainsMono(fontSize: 12, fontWeight: FontWeight.w700, color: theme.colorScheme.primary)),
+            child: Text('${index + 1}', style: GoogleFonts.oswald(fontSize: 12, fontWeight: FontWeight.w700, color: theme.colorScheme.primary)),
           ),
           const SizedBox(width: AppTheme.space3),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(exercise.name, style: GoogleFonts.ibmPlexSans(fontSize: 14, fontWeight: FontWeight.w600)),
+                Text(exercise.name, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600)),
                 const SizedBox(height: 2),
-                Text('${exercise.sets}×${exercise.reps} • ${exercise.muscleGroup}', style: GoogleFonts.ibmPlexSans(fontSize: 12, color: theme.colorScheme.onSurfaceVariant)),
+                Text('${exercise.sets}×${exercise.reps} • ${exercise.muscleGroup}', style: GoogleFonts.inter(fontSize: 12, color: theme.colorScheme.onSurfaceVariant)),
               ],
             ),
           ),

@@ -52,14 +52,17 @@ final streakProvider = FutureProvider<int>((ref) async {
   var day = DateTime.now();
   day = DateTime(day.year, day.month, day.day);
 
+  // Calendar-day arithmetic (not Duration) so DST transitions don't skip days.
+  DateTime previousDay(DateTime d) => DateTime(d.year, d.month, d.day - 1);
+
   // A streak can start today or yesterday.
   if (!workoutDays.contains(day)) {
-    day = day.subtract(const Duration(days: 1));
+    day = previousDay(day);
   }
 
   while (workoutDays.contains(day)) {
     streak++;
-    day = day.subtract(const Duration(days: 1));
+    day = previousDay(day);
   }
   return streak;
 });
@@ -180,11 +183,13 @@ class ActiveWorkout {
   final String title;
   final List<DraftExercise> exercises;
   final DateTime startedAt;
+  final int durationMinutes;
 
   const ActiveWorkout({
     this.title = '',
     this.exercises = const [],
     required this.startedAt,
+    this.durationMinutes = 45,
   });
 
   /// Defensive getter in case legacy or dynamic code calls .template
@@ -193,11 +198,13 @@ class ActiveWorkout {
   ActiveWorkout copyWith({
     String? title,
     List<DraftExercise>? exercises,
+    int? durationMinutes,
   }) {
     return ActiveWorkout(
       title: title ?? this.title,
       exercises: exercises ?? this.exercises,
       startedAt: startedAt,
+      durationMinutes: durationMinutes ?? this.durationMinutes,
     );
   }
 }
@@ -211,14 +218,24 @@ class ActiveWorkoutNotifier extends Notifier<ActiveWorkout?> {
   @override
   ActiveWorkout? build() => null;
 
-  void start({String title = ''}) {
-    state = ActiveWorkout(title: title, startedAt: DateTime.now());
+  void start({String title = '', int durationMinutes = 45}) {
+    state = ActiveWorkout(
+      title: title,
+      startedAt: DateTime.now(),
+      durationMinutes: durationMinutes,
+    );
   }
 
   void setTitle(String title) {
     final current = state;
     if (current == null) return;
     state = current.copyWith(title: title);
+  }
+
+  void setDurationMinutes(int minutes) {
+    final current = state;
+    if (current == null) return;
+    state = current.copyWith(durationMinutes: minutes.clamp(1, 600));
   }
 
   void addExercise(ExerciseEntity exercise) {
@@ -280,13 +297,15 @@ class ActiveWorkoutNotifier extends Notifier<ActiveWorkout?> {
 
   /// Persist the active workout, check for new PRs, and clear the draft.
   /// Returns a record of the saved workout + any new PR exercise names.
-  Future<({WorkoutEntity? workout, List<String> newPRs})> finish() async {
+  Future<({WorkoutEntity? workout, List<String> newPRs})> finish({
+    int? durationMinutes,
+  }) async {
     final current = state;
     if (current == null) return (workout: null, newPRs: <String>[]);
 
     final now = DateTime.now();
-    final durationMinutes =
-        now.difference(current.startedAt).inSeconds / 60.0;
+    final loggedMinutes =
+        (durationMinutes ?? current.durationMinutes).clamp(1, 600).toDouble();
 
     final exerciseEntities = <WorkoutExerciseEntity>[
       for (var i = 0; i < current.exercises.length; i++)
@@ -308,7 +327,7 @@ class ActiveWorkoutNotifier extends Notifier<ActiveWorkout?> {
             title: current.title,
             exercises: exerciseEntities,
             date: current.startedAt,
-            durationMinutes: durationMinutes,
+            durationMinutes: loggedMinutes,
           );
     } catch (e) {
       // If primary repository (e.g. Supabase auth not signed in) fails, fallback to local storage
@@ -318,7 +337,7 @@ class ActiveWorkoutNotifier extends Notifier<ActiveWorkout?> {
           title: current.title,
           exercises: exerciseEntities,
           date: current.startedAt,
-          durationMinutes: durationMinutes,
+          durationMinutes: loggedMinutes,
         );
       } catch (_) {}
     }
@@ -344,9 +363,10 @@ class ActiveWorkoutNotifier extends Notifier<ActiveWorkout?> {
       await ref.read(workoutsProvider.notifier).refresh();
       final allWorkouts = await ref.read(workoutRepositoryProvider).getRecentWorkouts(limit: 100);
       final allPRs = await ref.read(personalRecordRepositoryProvider).getAll();
+      final currentStreak = await ref.read(streakProvider.future);
       await ref.read(badgesProvider.notifier).checkAndSync(
             workouts: allWorkouts,
-            streak: 1, // Will be computed accurately
+            streak: currentStreak,
             prsCount: allPRs.length,
           );
     } catch (_) {}

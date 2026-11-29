@@ -307,7 +307,7 @@ class _ChatBubble extends StatelessWidget {
                 children: [
                   Text(
                     message.text,
-                    style: GoogleFonts.ibmPlexSans(
+                    style: GoogleFonts.inter(
                       fontSize: 14,
                       color: isUser ? Colors.white : theme.colorScheme.onSurface,
                       height: 1.4,
@@ -316,7 +316,7 @@ class _ChatBubble extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     DateFormat('HH:mm').format(message.timestamp),
-                    style: GoogleFonts.ibmPlexSans(
+                    style: GoogleFonts.inter(
                       fontSize: 10,
                       color: isUser ? Colors.white.withValues(alpha: 0.7) : theme.colorScheme.onSurfaceVariant,
                     ),

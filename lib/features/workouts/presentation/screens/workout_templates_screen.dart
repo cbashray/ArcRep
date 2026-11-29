@@ -135,7 +135,10 @@ class _WorkoutTemplatesScreenState
           ],
         ),
       ),
-    );
+    ).whenComplete(() {
+      titleController.dispose();
+      descController.dispose();
+    });
   }
 
   @override
@@ -168,7 +171,7 @@ class _WorkoutTemplatesScreenState
                     icon: Icons.auto_awesome_rounded,
                     title: 'AI Workout',
                     subtitle: 'Generate smart plan',
-                    gradientColors: const [Color(0xFF7B2CBF), Color(0xFF5A189A)],
+                    gradientColors: const [AppTheme.blaze, AppTheme.pulse],
                     onTap: () => context.pushNamed('generateWorkout'),
                   ),
                 ),
@@ -177,8 +180,8 @@ class _WorkoutTemplatesScreenState
                   child: _HubFeatureCard(
                     icon: Icons.menu_book_rounded,
                     title: 'Exercise Library',
-                    subtitle: 'Browse 100+ moves',
-                    gradientColors: const [Color(0xFF0077B6), Color(0xFF023E8A)],
+                    subtitle: 'Browse 120+ moves',
+                    gradientColors: const [Color(0xFF00B4D8), Color(0xFF0077B6)],
                     onTap: () => context.pushNamed('exerciseLibrary'),
                   ),
                 ),
@@ -445,9 +448,10 @@ class _TemplateCard extends StatelessWidget {
                       const SizedBox(height: 6),
                       Text(
                         template.title,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
+                        style: AppTheme.display(
+                          24,
+                          color: theme.colorScheme.onSurface,
+                          letterSpacing: 1.0,
                         ),
                       ),
                     ],

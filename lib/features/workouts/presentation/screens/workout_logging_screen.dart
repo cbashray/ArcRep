@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter/material.dart' hide ActionChip, Badge;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -201,7 +200,7 @@ class _WorkoutLoggingScreenState extends ConsumerState<WorkoutLoggingScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text('Discard Workout?',
-            style: GoogleFonts.spaceGrotesk(fontWeight: FontWeight.w700)),
+            style: GoogleFonts.bebasNeue(fontWeight: FontWeight.w700)),
         content: const Text('All unlogged exercises and sets will be lost.'),
         actions: [
           TextButton(
@@ -247,7 +246,7 @@ class _WorkoutLoggingScreenState extends ConsumerState<WorkoutLoggingScreen> {
         builder: (context, setDialogState) => AlertDialog(
           title: Text(
             'Add Exercise',
-            style: GoogleFonts.spaceGrotesk(fontWeight: FontWeight.w700),
+            style: GoogleFonts.bebasNeue(fontWeight: FontWeight.w700),
           ),
           content: SingleChildScrollView(
             child: Column(
@@ -431,7 +430,7 @@ class _WorkoutLoggingScreenState extends ConsumerState<WorkoutLoggingScreen> {
                       workout.title.isNotEmpty
                           ? workout.title
                           : 'Custom Workout',
-                      style: GoogleFonts.spaceGrotesk(
+                      style: GoogleFonts.bebasNeue(
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
                         color: theme.colorScheme.onSurface,
@@ -457,16 +456,13 @@ class _WorkoutLoggingScreenState extends ConsumerState<WorkoutLoggingScreen> {
                   const SizedBox(width: 4),
                   Text(
                     '${workout.exercises.length} exercises',
-                    style: GoogleFonts.ibmPlexSans(
+                    style: GoogleFonts.inter(
                       fontSize: 14,
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
                   ),
-                  const SizedBox(width: AppTheme.space4),
-                  Icon(Icons.timer_outlined,
-                      size: 16, color: theme.colorScheme.onSurfaceVariant),
-                  const SizedBox(width: 4),
-                  _ElapsedTimer(startedAt: workout.startedAt),
+                  const Spacer(),
+                  _WorkoutDurationSelector(durationMinutes: workout.durationMinutes),
                 ],
               ),
             ],
@@ -502,51 +498,155 @@ class _WorkoutLoggingScreenState extends ConsumerState<WorkoutLoggingScreen> {
   }
 }
 
-class _ElapsedTimer extends StatefulWidget {
-  final DateTime startedAt;
+class _WorkoutDurationSelector extends ConsumerWidget {
+  final int durationMinutes;
 
-  const _ElapsedTimer({required this.startedAt});
+  const _WorkoutDurationSelector({required this.durationMinutes});
 
-  @override
-  State<_ElapsedTimer> createState() => _ElapsedTimerState();
-}
+  static const _presets = [20, 30, 45, 60, 75, 90, 120];
 
-class _ElapsedTimerState extends State<_ElapsedTimer> {
-  late final StreamSubscription<int> _subscription;
-  Duration _elapsed = Duration.zero;
-
-  @override
-  void initState() {
-    super.initState();
-    _elapsed = DateTime.now().difference(widget.startedAt);
-    _subscription = Stream.periodic(const Duration(seconds: 1), (i) => i).listen((_) {
-      if (mounted) {
-        setState(() {
-          _elapsed = DateTime.now().difference(widget.startedAt);
-        });
-      }
-    });
-  }
-
-  @override
-  void dispose() {
-    _subscription.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final minutes = _elapsed.inMinutes;
-    final seconds = _elapsed.inSeconds % 60;
-    final formatted =
-        '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
-    return Text(
-      formatted,
-      style: GoogleFonts.jetBrainsMono(
-        fontSize: 14,
-        fontWeight: FontWeight.w500,
-        color: Theme.of(context).colorScheme.onSurfaceVariant,
+  void _showDurationDialog(BuildContext context, WidgetRef ref) {
+    final ctrl = TextEditingController(text: '$durationMinutes');
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (context, setModalState) => AlertDialog(
+          title: Text(
+            'Log Workout Duration',
+            style: GoogleFonts.bebasNeue(fontWeight: FontWeight.w700),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TextField(
+                controller: ctrl,
+                autofocus: true,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: 'Duration (minutes)',
+                  hintText: 'e.g. 45',
+                  suffixText: 'min',
+                  prefixIcon: Icon(Icons.timer_outlined),
+                ),
+                onSubmitted: (val) {
+                  final parsed = int.tryParse(val.trim());
+                  if (parsed != null && parsed > 0) {
+                    ref.read(activeWorkoutProvider.notifier).setDurationMinutes(parsed);
+                  }
+                  Navigator.pop(ctx);
+                },
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final preset in _presets)
+                    ChoiceChip(
+                      label: Text('$preset min'),
+                      selected: ctrl.text.trim() == '$preset',
+                      onSelected: (_) {
+                        setModalState(() => ctrl.text = '$preset');
+                      },
+                    ),
+                ],
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () {
+                final parsed = int.tryParse(ctrl.text.trim());
+                if (parsed != null && parsed > 0) {
+                  ref.read(activeWorkoutProvider.notifier).setDurationMinutes(parsed);
+                }
+                Navigator.pop(ctx);
+              },
+              child: const Text('Save'),
+            ),
+          ],
+        ),
       ),
+    ).whenComplete(ctrl.dispose);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final notifier = ref.read(activeWorkoutProvider.notifier);
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        InkWell(
+          onTap: durationMinutes > 5
+              ? () => notifier.setDurationMinutes(durationMinutes - 5)
+              : null,
+          borderRadius: BorderRadius.circular(AppTheme.radiusFull),
+          child: Padding(
+            padding: const EdgeInsets.all(4),
+            child: Icon(
+              Icons.remove_circle_outline_rounded,
+              size: 18,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+        const SizedBox(width: 4),
+        InkWell(
+          onTap: () => _showDurationDialog(context, ref),
+          borderRadius: BorderRadius.circular(AppTheme.radiusSm),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.primary.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(AppTheme.radiusSm),
+              border: Border.all(
+                color: theme.colorScheme.primary.withValues(alpha: 0.4),
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.timer_outlined, size: 14, color: theme.colorScheme.primary),
+                const SizedBox(width: 4),
+                Text(
+                  '$durationMinutes min',
+                  style: GoogleFonts.oswald(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: theme.colorScheme.onSurface,
+                  ),
+                ),
+                const SizedBox(width: 4),
+                Icon(
+                  Icons.edit_outlined,
+                  size: 12,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(width: 4),
+        InkWell(
+          onTap: () => notifier.setDurationMinutes(durationMinutes + 5),
+          borderRadius: BorderRadius.circular(AppTheme.radiusFull),
+          child: Padding(
+            padding: const EdgeInsets.all(4),
+            child: Icon(
+              Icons.add_circle_outline_rounded,
+              size: 18,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -580,7 +680,7 @@ class _ExerciseCard extends ConsumerWidget {
                       exercise.name.isNotEmpty
                           ? exercise.name
                           : 'Unknown Exercise',
-                      style: GoogleFonts.spaceGrotesk(
+                      style: GoogleFonts.bebasNeue(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                         color: theme.colorScheme.onSurface,
@@ -589,7 +689,7 @@ class _ExerciseCard extends ConsumerWidget {
                     if (exercise.muscleGroup.isNotEmpty)
                       Text(
                         exercise.muscleGroup,
-                        style: GoogleFonts.ibmPlexSans(
+                        style: GoogleFonts.inter(
                           fontSize: 12,
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -702,7 +802,7 @@ class _SetRow extends StatelessWidget {
             width: 36,
             child: Text(
               '$setNumber',
-              style: GoogleFonts.jetBrainsMono(
+              style: GoogleFonts.oswald(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
                 color: theme.colorScheme.onSurfaceVariant,

@@ -1,279 +1,179 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// ArcFit Design System - Data-Dense & Functional
-/// High information density, clear hierarchy, power-user focused
+/// ArcFit Design System — "VOLT BEAST"
+///
+/// Near-black canvas, electric volt-lime as the primary energy color and a
+/// hot blaze-orange accent. Headlines are condensed ALL-CAPS (Bebas Neue),
+/// numbers are bold condensed (Oswald) and body copy is clean (Inter).
 class AppTheme {
-  // ══════════════════════════════════════════════════════════════════════════════
-  // BACKWARD COMPATIBILITY ALIASES (for existing code)
-  // ══════════════════════════════════════════════════════════════════════════════
+  AppTheme._();
 
-  // Old color names mapped to new palette
-  static const Color primaryGreen = Color(0xFF007A33);     // success
-  static const Color accentOrange = Color(0xFFE65100);     // warning
-  static const Color errorRed = Color(0xFFC62828);         // error
-  static const Color secondaryBlue = Color(0xFF2D4A6B);    // primary
-  static const Color primaryBlue = Color(0xFF2D4A6B);      // primary
+  // ══════════════════════════════════════════════════════════════════════════
+  // CORE ENERGY PALETTE
+  // ══════════════════════════════════════════════════════════════════════════
 
-  // ══════════════════════════════════════════════════════════════════════════════
-  // COLOR PALETTE - LIGHT
-  // ══════════════════════════════════════════════════════════════════════════════
+  /// Electric volt — the signature ArcFit color on dark surfaces.
+  static const Color volt = Color(0xFFC6FF00);
+  static const Color voltDeep = Color(0xFF9BD100);
+  /// High-contrast athletic green — crisp on white AND dark surfaces.
+  static const Color voltInk = Color(0xFF008A36);
 
-  // Primary - Deep Slate Blue (trust, focus, performance)
-  static const Color primary = Color(0xFF2D4A6B);
-  static const Color primaryLight = Color(0xFF4A6FA5);
-  static const Color primaryDark = Color(0xFF1E344F);
-  static const Color primaryContainer = Color(0xFFE8EEF5);
-  static const Color onPrimaryContainer = Color(0xFF1E344F);
+  /// Hot blaze orange — intensity, fire, PRs.
+  static const Color blaze = Color(0xFFFF5A1F);
+  static const Color blazeDeep = Color(0xFFE63E00);
 
-  // Secondary - Warm Amber (energy, progress, strength)
-  static const Color secondary = Color(0xFFB8860B);
-  static const Color secondaryLight = Color(0xFFD4A83C);
-  static const Color secondaryContainer = Color(0xFFFFF3E0);
-  static const Color onSecondaryContainer = Color(0xFF5D4000);
+  /// Supporting accents.
+  static const Color ember = Color(0xFFFFB800); // gold / trophies
+  static const Color pulse = Color(0xFFFF2D55); // heart / alerts
+  static const Color surge = Color(0xFF00E5FF); // hydration / cool stats
 
-  // Accent - Emerald Green (success, completion, health)
-  static const Color success = Color(0xFF007A33);
-  static const Color successContainer = Color(0xFFE8F5E9);
-  static const Color warning = Color(0xFFE65100);
-  static const Color warningContainer = Color(0xFFFFF8E1);
-  static const Color error = Color(0xFFC62828);
-  static const Color errorContainer = Color(0xFFFDEDEC);
+  // ══════════════════════════════════════════════════════════════════════════
+  // BACKWARD COMPATIBILITY ALIASES (used across screens on both themes)
+  // ══════════════════════════════════════════════════════════════════════════
 
-  // Neutrals - High contrast, readable
-  static const Color background = Color(0xFFFAFAFA);
+  static const Color primaryGreen = voltInk; // readable on white & dark
+  static const Color accentOrange = blaze; // warning / energy
+  static const Color errorRed = pulse;
+  static const Color secondaryBlue = Color(0xFF0088A8);
+  static const Color primaryBlue = voltInk;
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // LIGHT PALETTE (secondary mode — high-contrast athletic green on bright paper)
+  // ══════════════════════════════════════════════════════════════════════════
+
+  static const Color primary = voltInk;
+  static const Color primaryLight = Color(0xFF22C55E);
+  static const Color primaryDark = Color(0xFF006828);
+  static const Color primaryContainer = Color(0xFFDCFCE7);
+  static const Color onPrimaryContainer = Color(0xFF052E16);
+
+  static const Color secondary = blaze;
+  static const Color secondaryLight = Color(0xFFFF8A5C);
+  static const Color secondaryContainer = Color(0xFFFFE4D9);
+  static const Color onSecondaryContainer = Color(0xFF5C1A00);
+
+  static const Color success = voltInk;
+  static const Color successContainer = Color(0xFFDCFCE7);
+  static const Color warning = blaze;
+  static const Color warningContainer = Color(0xFFFFE4D9);
+  static const Color error = pulse;
+  static const Color errorContainer = Color(0xFFFFE0E6);
+
+  static const Color background = Color(0xFFF4F5F0);
   static const Color surface = Color(0xFFFFFFFF);
-  static const Color surfaceVariant = Color(0xFFF5F5F5);
-  static const Color surfaceContainer = Color(0xFFEEEEEE);
-  static const Color surfaceContainerHigh = Color(0xFFE0E0E0);
+  static const Color surfaceVariant = Color(0xFFEDEEE8);
+  static const Color surfaceContainer = Color(0xFFE4E6DE);
+  static const Color surfaceContainerHigh = Color(0xFFD8DBD0);
 
-  static const Color onBackground = Color(0xFF1A1A1A);
-  static const Color onSurface = Color(0xFF1A1A1A);
-  static const Color onSurfaceVariant = Color(0xFF424242);
-  static const Color outline = Color(0xFFBDBDBD);
-  static const Color outlineVariant = Color(0xFFE0E0E0);
+  static const Color onBackground = Color(0xFF0B0C0E);
+  static const Color onSurface = Color(0xFF0B0C0E);
+  static const Color onSurfaceVariant = Color(0xFF4A4D52);
+  static const Color outline = Color(0xFFBFC2B8);
+  static const Color outlineVariant = Color(0xFFDDE0D6);
 
-  // Shadows - Subtle, layered
-  static const Color shadow = Color(0x0D000000);
-  static const Color shadowMedium = Color(0x14000000);
-  static const Color shadowStrong = Color(0x1F000000);
+  static const Color shadow = Color(0x14000000);
+  static const Color shadowMedium = Color(0x1F000000);
+  static const Color shadowStrong = Color(0x33000000);
 
-  // ══════════════════════════════════════════════════════════════════════════════
-  // COLOR PALETTE - DARK
-  // ══════════════════════════════════════════════════════════════════════════════
+  // ══════════════════════════════════════════════════════════════════════════
+  // DARK PALETTE (default — the arena)
+  // ══════════════════════════════════════════════════════════════════════════
 
-  static const Color darkBackground = Color(0xFF0D1117);
-  static const Color darkSurface = Color(0xFF161B22);
-  static const Color darkSurfaceVariant = Color(0xFF21262D);
-  static const Color darkSurfaceContainer = Color(0xFF30363D);
-  static const Color darkSurfaceContainerHigh = Color(0xFF484F58);
+  static const Color darkBackground = Color(0xFF09090B);
+  static const Color darkSurface = Color(0xFF131418);
+  static const Color darkSurfaceVariant = Color(0xFF1B1D22);
+  static const Color darkSurfaceContainer = Color(0xFF24272D);
+  static const Color darkSurfaceContainerHigh = Color(0xFF30333A);
 
-  static const Color darkOnBackground = Color(0xFFF0F6FC);
-  static const Color darkOnSurface = Color(0xFFF0F6FC);
-  static const Color darkOnSurfaceVariant = Color(0xFF8B949E);
-  static const Color darkOutline = Color(0xFF30363D);
-  static const Color darkOutlineVariant = Color(0xFF21262D);
+  static const Color darkOnBackground = Color(0xFFF5F7F0);
+  static const Color darkOnSurface = Color(0xFFF5F7F0);
+  static const Color darkOnSurfaceVariant = Color(0xFF9DA1A8);
+  static const Color darkOutline = Color(0xFF34373E);
+  static const Color darkOutlineVariant = Color(0xFF23252B);
 
-  static const Color darkShadow = Color(0x33000000);
-  static const Color darkShadowMedium = Color(0x4D000000);
-  static const Color darkShadowStrong = Color(0x66000000);
+  static const Color darkShadow = Color(0x66000000);
+  static const Color darkShadowMedium = Color(0x80000000);
+  static const Color darkShadowStrong = Color(0x99000000);
 
-  static const Color darkPrimary = Color(0xFF58A6FF);
-  static const Color darkPrimaryLight = Color(0xFF79C0FF);
-  static const Color darkPrimaryDark = Color(0xFF388BF8);
-  static const Color darkPrimaryContainer = Color(0xFF1F3A5F);
-  static const Color darkOnPrimaryContainer = Color(0xFFD0E8FF);
-  static const Color darkSecondary = Color(0xFFD2A106);
-  static const Color darkSecondaryContainer = Color(0xFF4D3E00);
-  static const Color darkSuccess = Color(0xFF3FB950);
-  static const Color darkWarning = Color(0xFFFFA657);
-  static const Color darkError = Color(0xFFF85149);
+  static const Color darkPrimary = volt;
+  static const Color darkPrimaryLight = Color(0xFFDBFF66);
+  static const Color darkPrimaryDark = voltDeep;
+  static const Color darkPrimaryContainer = Color(0xFF2A3600);
+  static const Color darkOnPrimaryContainer = Color(0xFFE6FF99);
+  static const Color darkSecondary = blaze;
+  static const Color darkSecondaryContainer = Color(0xFF4A1A06);
+  static const Color darkSuccess = volt;
+  static const Color darkWarning = blaze;
+  static const Color darkError = pulse;
 
-  // ══════════════════════════════════════════════════════════════════════════════
-  // BACKWARD COMPATIBILITY ALIASES - DARK
-  // ══════════════════════════════════════════════════════════════════════════════
+  static const Color darkPrimaryGreen = volt;
+  static const Color darkAccentOrange = blaze;
+  static const Color darkErrorRed = pulse;
+  static const Color darkSecondaryBlue = surge;
+  static const Color darkPrimaryBlue = volt;
 
-  static const Color darkPrimaryGreen = Color(0xFF3FB950);   // darkSuccess
-  static const Color darkAccentOrange = Color(0xFFFFA657);   // darkWarning
-  static const Color darkErrorRed = Color(0xFFF85149);       // darkError
-  static const Color darkSecondaryBlue = Color(0xFF58A6FF);  // darkPrimary
-  static const Color darkPrimaryBlue = Color(0xFF58A6FF);    // darkPrimary
+  // ══════════════════════════════════════════════════════════════════════════
+  // GRADIENTS & GLOWS
+  // ══════════════════════════════════════════════════════════════════════════
 
-  // ══════════════════════════════════════════════════════════════════════════════
-  // TYPOGRAPHY - Space Grotesk (Display) + IBM Plex Sans (Body) + JetBrains Mono (Data)
-  // ══════════════════════════════════════════════════════════════════════════════
+  /// Volt → lime-yellow. Primary CTAs & hero accents.
+  static const LinearGradient voltGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFFE4FF3A), volt, voltDeep],
+  );
 
-  static TextTheme _buildTextTheme({required bool isDark}) {
-    final displayBase = GoogleFonts.spaceGroteskTextTheme();
-    final bodyBase = GoogleFonts.ibmPlexSansTextTheme();
+  /// Blaze → pulse. Intensity, streaks, PRs.
+  static const LinearGradient fireGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [ember, blaze, pulse],
+  );
 
-    final fg = isDark ? darkOnBackground : onBackground;
-    final fgMedium = isDark ? darkOnSurfaceVariant : onSurfaceVariant;
-    final fgMuted = isDark ? Color(0xFF6E7681) : Color(0xFF757575);
+  /// Dark hero card backdrop with a volt tint in the corner.
+  static const LinearGradient arenaGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF1E2410), Color(0xFF131418), Color(0xFF0E0F12)],
+    stops: [0.0, 0.55, 1.0],
+  );
 
-    return bodyBase.copyWith(
-      // ═══ DISPLAY - Space Grotesk ═══
-      displayLarge: displayBase.displayLarge?.copyWith(
-        fontSize: 57,
-        fontWeight: FontWeight.w400,
-        letterSpacing: -0.25,
-        color: fg,
-        height: 1.12,
-      ),
-      displayMedium: displayBase.displayMedium?.copyWith(
-        fontSize: 45,
-        fontWeight: FontWeight.w400,
-        letterSpacing: 0,
-        color: fg,
-        height: 1.16,
-      ),
-      displaySmall: displayBase.displaySmall?.copyWith(
-        fontSize: 36,
-        fontWeight: FontWeight.w400,
-        letterSpacing: 0,
-        color: fg,
-        height: 1.22,
-      ),
+  static List<BoxShadow> glow(Color color, {double strength = 0.45, double blur = 24}) => [
+        BoxShadow(
+          color: color.withValues(alpha: strength),
+          blurRadius: blur,
+          spreadRadius: -4,
+          offset: const Offset(0, 8),
+        ),
+      ];
 
-      // ═══ HEADLINE - Space Grotesk ═══
-      headlineLarge: displayBase.headlineLarge?.copyWith(
-        fontSize: 32,
-        fontWeight: FontWeight.w500,
-        letterSpacing: 0,
-        color: fg,
-        height: 1.25,
-      ),
-      headlineMedium: displayBase.headlineMedium?.copyWith(
-        fontSize: 28,
-        fontWeight: FontWeight.w500,
-        letterSpacing: 0,
-        color: fg,
-        height: 1.29,
-      ),
-      headlineSmall: displayBase.headlineSmall?.copyWith(
-        fontSize: 24,
-        fontWeight: FontWeight.w500,
-        letterSpacing: 0,
-        color: fg,
-        height: 1.33,
-      ),
+  // ══════════════════════════════════════════════════════════════════════════
+  // TYPOGRAPHY HELPERS
+  // ══════════════════════════════════════════════════════════════════════════
 
-      // ═══ TITLE - Space Grotesk (Large) / IBM Plex Sans (Medium, Small) ═══
-      titleLarge: displayBase.titleLarge?.copyWith(
-        fontSize: 22,
-        fontWeight: FontWeight.w500,
-        letterSpacing: 0,
-        color: fg,
-        height: 1.27,
-      ),
-      titleMedium: bodyBase.titleMedium?.copyWith(
-        fontSize: 16,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.15,
-        color: fg,
-        height: 1.5,
-      ),
-      titleSmall: bodyBase.titleSmall?.copyWith(
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.1,
-        color: fgMedium,
-        height: 1.43,
-      ),
+  /// Condensed ALL-CAPS headline style (Bebas Neue).
+  static TextStyle display(double size, {Color? color, double letterSpacing = 1.0}) =>
+      GoogleFonts.bebasNeue(
+        fontSize: size,
+        color: color,
+        letterSpacing: letterSpacing,
+        height: 1.0,
+      );
 
-      // ═══ BODY - IBM Plex Sans ═══
-      bodyLarge: bodyBase.bodyLarge?.copyWith(
-        fontSize: 16,
-        fontWeight: FontWeight.w400,
-        letterSpacing: 0.5,
-        color: fg,
-        height: 1.5,
-      ),
-      bodyMedium: bodyBase.bodyMedium?.copyWith(
-        fontSize: 14,
-        fontWeight: FontWeight.w400,
-        letterSpacing: 0.25,
-        color: fgMedium,
-        height: 1.43,
-      ),
-      bodySmall: bodyBase.bodySmall?.copyWith(
-        fontSize: 12,
-        fontWeight: FontWeight.w400,
-        letterSpacing: 0.4,
-        color: fgMuted,
-        height: 1.33,
-      ),
-
-      // ═══ LABEL - IBM Plex Sans ═══
-      labelLarge: bodyBase.labelLarge?.copyWith(
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.1,
-        color: fg,
-        height: 1.43,
-      ),
-      labelMedium: bodyBase.labelMedium?.copyWith(
-        fontSize: 12,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.5,
-        color: fgMedium,
-        height: 1.33,
-      ),
-      labelSmall: bodyBase.labelSmall?.copyWith(
-        fontSize: 11,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.5,
-        color: fgMuted,
-        height: 1.45,
-      ),
-    );
-  }
-
-  static TextTheme _buildDataTextTheme({required bool isDark}) {
-    final fg = isDark ? darkOnBackground : onBackground;
-    final fgMedium = isDark ? darkOnSurfaceVariant : onSurfaceVariant;
-    final monoBase = GoogleFonts.jetBrainsMonoTextTheme(ThemeData.light().textTheme);
-
-    return monoBase.copyWith(
-      // ═══ DATA - JetBrains Mono (Tabular Figures) ═══
-      displayLarge: monoBase.displayLarge?.copyWith(
-        fontSize: 20,
-        fontWeight: FontWeight.w700,
-        letterSpacing: 0,
-        color: fg,
-        height: 1.4,
+  /// Bold condensed numeric style (Oswald) for stats.
+  static TextStyle stat(double size, {Color? color, FontWeight weight = FontWeight.w700}) =>
+      GoogleFonts.oswald(
+        fontSize: size,
+        color: color,
+        fontWeight: weight,
+        height: 1.05,
         fontFeatures: const [FontFeature.tabularFigures()],
-      ),
-      displayMedium: monoBase.displayMedium?.copyWith(
-        fontSize: 16,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0,
-        color: fg,
-        height: 1.5,
-        fontFeatures: const [FontFeature.tabularFigures()],
-      ),
-      displaySmall: monoBase.displaySmall?.copyWith(
-        fontSize: 13,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0,
-        color: fg,
-        height: 1.54,
-        fontFeatures: const [FontFeature.tabularFigures()],
-      ),
-      headlineMedium: monoBase.headlineMedium?.copyWith(
-        fontSize: 11,
-        fontWeight: FontWeight.w500,
-        letterSpacing: 0,
-        color: fgMedium,
-        height: 1.45,
-        fontFeatures: const [FontFeature.tabularFigures()],
-      ),
-    );
-  }
+      );
 
-  // ══════════════════════════════════════════════════════════════════════════════
+  // ══════════════════════════════════════════════════════════════════════════
   // SPACING & RADIUS TOKENS
-  // ══════════════════════════════════════════════════════════════════════════════
+  // ══════════════════════════════════════════════════════════════════════════
 
   static const double space1 = 4.0;
   static const double space2 = 8.0;
@@ -287,1047 +187,408 @@ class AppTheme {
   static const double space12 = 48.0;
   static const double space16 = 64.0;
 
-  static const double radiusXs = 4.0;
-  static const double radiusSm = 8.0;
-  static const double radiusMd = 12.0;
-  static const double radiusLg = 16.0;
-  static const double radiusXl = 24.0;
+  static const double radiusXs = 6.0;
+  static const double radiusSm = 10.0;
+  static const double radiusMd = 16.0;
+  static const double radiusLg = 20.0;
+  static const double radiusXl = 28.0;
   static const double radiusFull = 999.0;
 
-  // ══════════════════════════════════════════════════════════════════════════════
-  // LIGHT THEME
-  // ══════════════════════════════════════════════════════════════════════════════
+  // ══════════════════════════════════════════════════════════════════════════
+  // TEXT THEMES
+  // ══════════════════════════════════════════════════════════════════════════
 
-  static ThemeData get lightTheme {
-    const brightness = Brightness.light;
+  static TextTheme _buildTextTheme({required bool isDark}) {
+    final fg = isDark ? darkOnBackground : onBackground;
+    final fgMedium = isDark ? darkOnSurfaceVariant : onSurfaceVariant;
+    final fgMuted = isDark ? const Color(0xFF6C7078) : const Color(0xFF7A7D82);
 
-    final colorScheme = ColorScheme.light(
-      primary: primary,
-      onPrimary: Colors.white,
-      primaryContainer: primaryContainer,
-      onPrimaryContainer: onPrimaryContainer,
-      secondary: secondary,
-      onSecondary: Colors.white,
-      secondaryContainer: secondaryContainer,
-      onSecondaryContainer: onSecondaryContainer,
-      tertiary: success,
-      onTertiary: Colors.white,
-      tertiaryContainer: successContainer,
-      onTertiaryContainer: success,
-      error: error,
-      onError: Colors.white,
-      errorContainer: errorContainer,
-      onErrorContainer: error,
-      surface: surface,
-      onSurface: onSurface,
-      surfaceContainerHighest: surfaceContainerHigh,
-      onSurfaceVariant: onSurfaceVariant,
-      outline: outline,
-      outlineVariant: outlineVariant,
-      shadow: shadow,
-      scrim: shadow,
-    );
+    TextStyle head(double size, {double ls = 0.8}) =>
+        GoogleFonts.bebasNeue(fontSize: size, color: fg, letterSpacing: ls, height: 1.05);
+    TextStyle body(double size, FontWeight w, Color c, {double ls = 0.1, double h = 1.45}) =>
+        GoogleFonts.inter(fontSize: size, fontWeight: w, color: c, letterSpacing: ls, height: h);
 
-    final textTheme = _buildTextTheme(isDark: false);
-    final dataTextTheme = _buildDataTextTheme(isDark: false);
-
-    return ThemeData(
-      useMaterial3: true,
-      brightness: brightness,
-      colorScheme: colorScheme,
-      scaffoldBackgroundColor: background,
-      textTheme: textTheme,
-      fontFamily: GoogleFonts.ibmPlexSans().fontFamily,
-
-      // ═══ APP BAR ═══
-      appBarTheme: AppBarTheme(
-        backgroundColor: Colors.transparent,
-        foregroundColor: onBackground,
-        elevation: 0,
-        centerTitle: false,
-        scrolledUnderElevation: 0,
-        surfaceTintColor: Colors.transparent,
-        titleTextStyle: GoogleFonts.spaceGrotesk(
-          fontSize: 22,
-          fontWeight: FontWeight.w500,
-          color: onBackground,
-          letterSpacing: 0,
-          height: 1.27,
-        ),
-        toolbarHeight: 56,
-        actionsIconTheme: IconThemeData(
-          size: 22,
-          color: onSurfaceVariant,
-        ),
-      ),
-
-      // ═══ CARDS ═══
-      cardTheme: CardThemeData(
-        elevation: 0,
-        color: surface,
-        surfaceTintColor: Colors.transparent,
-        shadowColor: shadow,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(radiusMd),
-          side: BorderSide(color: outlineVariant, width: 1),
-        ),
-        margin: EdgeInsets.zero,
-      ),
-
-      // ═══ BUTTONS ═══
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: primary,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          shadowColor: shadow,
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-          minimumSize: const Size(0, 48),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusSm)),
-          textStyle: GoogleFonts.ibmPlexSans(
-            fontSize: 15,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.2,
-          ),
-        ).copyWith(
-          overlayColor: WidgetStateProperty.resolveWith<Color?>(
-            (states) => states.contains(WidgetState.pressed)
-                ? primaryDark.withValues(alpha: 0.3)
-                : states.contains(WidgetState.hovered)
-                    ? primaryDark.withValues(alpha: 0.1)
-                    : null,
-          ),
-        ),
-      ),
-
-      filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          backgroundColor: primary,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-          minimumSize: const Size(0, 48),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusSm)),
-          textStyle: GoogleFonts.ibmPlexSans(
-            fontSize: 15,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.2,
-          ),
-        ),
-      ),
-
-      outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(
-          foregroundColor: primary,
-          side: BorderSide(color: outline, width: 1.5),
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-          minimumSize: const Size(0, 48),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusSm)),
-          textStyle: GoogleFonts.ibmPlexSans(
-            fontSize: 15,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.2,
-          ),
-        ).copyWith(
-          backgroundColor: WidgetStateProperty.resolveWith<Color?>(
-            (states) => states.contains(WidgetState.hovered)
-                ? primaryContainer
-                : states.contains(WidgetState.pressed)
-                    ? primaryContainer.withValues(alpha: 0.7)
-                    : Colors.transparent,
-          ),
-        ),
-      ),
-
-      textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(
-          foregroundColor: primary,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          minimumSize: const Size(0, 40),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusSm)),
-          textStyle: GoogleFonts.ibmPlexSans(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.2,
-          ),
-        ).copyWith(
-          backgroundColor: WidgetStateProperty.resolveWith<Color?>(
-            (states) => states.contains(WidgetState.hovered)
-                ? primaryContainer
-                : states.contains(WidgetState.pressed)
-                    ? primaryContainer.withValues(alpha: 0.7)
-                    : Colors.transparent,
-          ),
-        ),
-      ),
-
-      // ═══ INPUT FIELDS ═══
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: surface,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusSm),
-          borderSide: BorderSide(color: outlineVariant, width: 1),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusSm),
-          borderSide: BorderSide(color: outlineVariant, width: 1),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusSm),
-          borderSide: BorderSide(color: primary, width: 2),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusSm),
-          borderSide: BorderSide(color: error, width: 1),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusSm),
-          borderSide: BorderSide(color: error, width: 2),
-        ),
-        disabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusSm),
-          borderSide: BorderSide(color: outlineVariant, width: 1),
-        ),
-        labelStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 14,
-          fontWeight: FontWeight.w400,
-          color: onSurfaceVariant,
-        ),
-        hintStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 14,
-          fontWeight: FontWeight.w400,
-          color: Color(0xFF9E9E9E),
-        ),
-        floatingLabelStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 12,
-          fontWeight: FontWeight.w500,
-          color: primary,
-        ),
-        errorStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 11,
-          fontWeight: FontWeight.w400,
-          color: error,
-        ),
-        floatingLabelBehavior: FloatingLabelBehavior.auto,
-        alignLabelWithHint: true,
-      ),
-
-      // ═══ CHIPS ═══
-      chipTheme: ChipThemeData(
-        backgroundColor: surfaceContainer,
-        disabledColor: surfaceContainerHigh,
-        selectedColor: primaryContainer,
-        secondarySelectedColor: primaryContainer,
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        labelStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 12,
-          fontWeight: FontWeight.w500,
-          color: onSurface,
-          letterSpacing: 0.3,
-        ),
-        secondaryLabelStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 12,
-          fontWeight: FontWeight.w500,
-          color: Colors.white,
-        ),
-        brightness: brightness,
-        elevation: 0,
-        pressElevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(radiusFull),
-          side: BorderSide(color: outlineVariant, width: 1),
-        ),
-        side: BorderSide(color: outlineVariant, width: 1),
-        showCheckmark: false,
-      ),
-
-      // ═══ DIVIDER ═══
-      dividerTheme: DividerThemeData(
-        color: outlineVariant,
-        thickness: 1,
-        space: 1,
-        indent: 0,
-        endIndent: 0,
-      ),
-
-      // ═══ LIST TILES ═══
-      listTileTheme: ListTileThemeData(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusSm)),
-        tileColor: Colors.transparent,
-        selectedTileColor: primaryContainer,
-        iconColor: onSurfaceVariant,
-        textColor: onSurface,
-        titleTextStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 16,
-          fontWeight: FontWeight.w500,
-          color: onSurface,
-          height: 1.5,
-        ),
-        subtitleTextStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 13,
-          fontWeight: FontWeight.w400,
-          color: onSurfaceVariant,
-          height: 1.38,
-        ),
-        dense: true,
-        horizontalTitleGap: 12,
-        minLeadingWidth: 40,
-      ),
-
-      // ═══ NAVIGATION BAR ═══
-      navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: surface.withValues(alpha: 0.85),
-        surfaceTintColor: Colors.transparent,
-        indicatorColor: primaryContainer,
-        indicatorShape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(radiusSm)),
-        ),
-        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-        height: 72,
-        elevation: 0,
-        shadowColor: shadow,
-        labelTextStyle: WidgetStateProperty.all(
-          GoogleFonts.ibmPlexSans(
-            fontSize: 11,
-            fontWeight: FontWeight.w500,
-            letterSpacing: 0.3,
-          ),
-        ),
-      ),
-
-      // ═══ BOTTOM SHEET ═══
-      bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: surface,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        shadowColor: shadowStrong,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(radiusXl)),
-        ),
-        modalBackgroundColor: surface,
-        modalElevation: 0,
-        modalBarrierColor: shadowStrong,
-        constraints: BoxConstraints(minWidth: double.infinity),
-      ),
-
-      // ═══ DIALOG ═══
-      dialogTheme: DialogThemeData(
-        backgroundColor: surface,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        shadowColor: shadowStrong,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusXl)),
-        titleTextStyle: GoogleFonts.spaceGrotesk(
-          fontSize: 22,
-          fontWeight: FontWeight.w500,
-          color: onSurface,
-        ),
-        contentTextStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 15,
-          fontWeight: FontWeight.w400,
-          color: onSurfaceVariant,
-        ),
-      ),
-
-      // ═══ SNACK BAR ═══
-      snackBarTheme: SnackBarThemeData(
-        backgroundColor: onSurface.withValues(alpha: 0.9),
-        contentTextStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 14,
-          fontWeight: FontWeight.w400,
-          color: Colors.white,
-        ),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusSm)),
-        behavior: SnackBarBehavior.floating,
-        elevation: 4,
-      ),
-
-      // ═══ FLOATING ACTION BUTTON ═══
-      floatingActionButtonTheme: FloatingActionButtonThemeData(
-        backgroundColor: primary,
-        foregroundColor: Colors.white,
-        elevation: 4,
-        focusElevation: 6,
-        hoverElevation: 6,
-        highlightElevation: 8,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusLg)),
-        extendedTextStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 15,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-
-      // ═══ SEGMENTED BUTTON ═══
-      segmentedButtonTheme: SegmentedButtonThemeData(
-        style: ButtonStyle(
-          backgroundColor: WidgetStateProperty.resolveWith<Color?>(
-            (states) => states.contains(WidgetState.selected)
-                ? primaryContainer
-                : Colors.transparent,
-          ),
-          foregroundColor: WidgetStateProperty.resolveWith<Color?>(
-            (states) => states.contains(WidgetState.selected)
-                ? primary
-                : onSurfaceVariant,
-          ),
-          side: WidgetStateProperty.resolveWith<BorderSide?>(
-            (states) => states.contains(WidgetState.selected)
-                ? BorderSide(color: primary, width: 1.5)
-                : BorderSide(color: outlineVariant, width: 1),
-          ),
-          shape: WidgetStateProperty.all(
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusSm)),
-          ),
-          textStyle: WidgetStateProperty.all(
-            GoogleFonts.ibmPlexSans(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          padding: WidgetStateProperty.all(
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          ),
-        ),
-      ),
-
-      // ═══ SWITCH ═══
-      switchTheme: SwitchThemeData(
-        thumbColor: WidgetStateProperty.resolveWith<Color?>(
-          (states) => states.contains(WidgetState.selected)
-              ? Colors.white
-              : Colors.grey.shade400,
-        ),
-        trackColor: WidgetStateProperty.resolveWith<Color?>(
-          (states) => states.contains(WidgetState.selected)
-              ? primary
-              : Colors.grey.shade300,
-        ),
-        trackOutlineColor: WidgetStateProperty.resolveWith<Color?>(
-          (states) => states.contains(WidgetState.selected)
-              ? primary
-              : Colors.transparent,
-        ),
-        overlayColor: WidgetStateProperty.resolveWith<Color?>(
-          (states) => states.contains(WidgetState.hovered)
-              ? primary.withValues(alpha: 0.1)
-              : null,
-        ),
-      ),
-
-      // ═══ CHECKBOX ═══
-      checkboxTheme: CheckboxThemeData(
-        fillColor: WidgetStateProperty.resolveWith<Color?>(
-          (states) => states.contains(WidgetState.selected)
-              ? primary
-              : Colors.transparent,
-        ),
-        checkColor: WidgetStateProperty.all(Colors.white),
-        side: BorderSide(color: outline, width: 1.5),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusXs)),
-        overlayColor: WidgetStateProperty.resolveWith<Color?>(
-          (states) => states.contains(WidgetState.hovered)
-              ? primary.withValues(alpha: 0.1)
-              : null,
-        ),
-      ),
-
-      // ═══ RADIO ═══
-      radioTheme: RadioThemeData(
-        fillColor: WidgetStateProperty.resolveWith<Color?>(
-          (states) => states.contains(WidgetState.selected)
-              ? primary
-              : onSurfaceVariant,
-        ),
-      ),
-
-      // ═══ SLIDER ═══
-      sliderTheme: SliderThemeData(
-        activeTrackColor: primary,
-        inactiveTrackColor: primaryContainer,
-        thumbColor: primary,
-        overlayColor: primary.withValues(alpha: 0.12),
-        valueIndicatorColor: primary,
-        valueIndicatorTextStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: Colors.white,
-        ),
-        trackHeight: 6,
-        thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 10),
-        overlayShape: const RoundSliderOverlayShape(overlayRadius: 20),
-      ),
-
-      // ═══ PROGRESS INDICATOR ═══
-      progressIndicatorTheme: ProgressIndicatorThemeData(
-        color: primary,
-        linearTrackColor: primaryContainer,
-        circularTrackColor: primaryContainer,
-        linearMinHeight: 8,
-        borderRadius: BorderRadius.circular(radiusFull),
-      ),
-
-      // ═══ TAB BAR ═══
-      tabBarTheme: TabBarThemeData(
-        labelColor: primary,
-        unselectedLabelColor: onSurfaceVariant,
-        indicatorColor: primary,
-        indicatorSize: TabBarIndicatorSize.label,
-        labelStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-        ),
-        unselectedLabelStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 14,
-          fontWeight: FontWeight.w500,
-        ),
-        dividerColor: Colors.transparent,
-        overlayColor: WidgetStateProperty.resolveWith<Color?>(
-          (states) => states.contains(WidgetState.hovered)
-              ? primaryContainer
-              : null,
-        ),
-      ),
-
-      // ═══ TOOLTIP ═══
-      tooltipTheme: TooltipThemeData(
-        decoration: BoxDecoration(
-          color: onSurface.withValues(alpha: 0.9),
-          borderRadius: BorderRadius.circular(radiusXs),
-        ),
-        textStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 12,
-          fontWeight: FontWeight.w400,
-          color: Colors.white,
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        preferBelow: true,
-        verticalOffset: 8,
-        waitDuration: const Duration(milliseconds: 500),
-      ),
-
-      // ═══ EXTENSIONS - Custom theme extensions for data text ═══
-      extensions: <ThemeExtension<dynamic>>[
-        _DataTextThemeExtension(dataTextTheme),
-      ],
+    return TextTheme(
+      displayLarge: head(64, ls: 1.5),
+      displayMedium: head(52, ls: 1.2),
+      displaySmall: head(42, ls: 1.0),
+      headlineLarge: head(36),
+      headlineMedium: head(30),
+      headlineSmall: head(26),
+      titleLarge: head(24, ls: 1.0),
+      titleMedium: body(16, FontWeight.w700, fg, h: 1.4),
+      titleSmall: body(14, FontWeight.w600, fgMedium),
+      bodyLarge: body(16, FontWeight.w400, fg, h: 1.5),
+      bodyMedium: body(14, FontWeight.w400, fgMedium),
+      bodySmall: body(12, FontWeight.w400, fgMuted, ls: 0.2),
+      labelLarge: body(14, FontWeight.w800, fg, ls: 0.8),
+      labelMedium: body(12, FontWeight.w700, fgMedium, ls: 0.6),
+      labelSmall: body(11, FontWeight.w700, fgMuted, ls: 0.8),
     );
   }
 
-  // ══════════════════════════════════════════════════════════════════════════════
-  // DARK THEME
-  // ══════════════════════════════════════════════════════════════════════════════
+  static TextTheme _buildDataTextTheme({required bool isDark}) {
+    final fg = isDark ? darkOnBackground : onBackground;
+    final fgMedium = isDark ? darkOnSurfaceVariant : onSurfaceVariant;
+    return TextTheme(
+      displayLarge: stat(24, color: fg),
+      displayMedium: stat(18, color: fg, weight: FontWeight.w600),
+      displaySmall: stat(14, color: fg, weight: FontWeight.w600),
+      headlineMedium: stat(12, color: fgMedium, weight: FontWeight.w500),
+    );
+  }
 
-  static ThemeData get darkTheme {
-    const brightness = Brightness.dark;
+  // ══════════════════════════════════════════════════════════════════════════
+  // THEMES
+  // ══════════════════════════════════════════════════════════════════════════
 
-    final colorScheme = ColorScheme.dark(
-      primary: darkPrimary,
-      onPrimary: darkBackground,
-      primaryContainer: darkPrimaryContainer,
-      onPrimaryContainer: darkOnPrimaryContainer,
-      secondary: darkSecondary,
-      onSecondary: darkBackground,
-      secondaryContainer: darkSecondaryContainer,
-      onSecondaryContainer: darkSecondaryContainer.computeLuminance() > 0.5 ? darkBackground : darkOnBackground,
-      tertiary: darkSuccess,
+  static ThemeData get lightTheme => _build(isDark: false);
+  static ThemeData get darkTheme => _build(isDark: true);
+
+  static ThemeData _build({required bool isDark}) {
+    final bg = isDark ? darkBackground : background;
+    final surf = isDark ? darkSurface : surface;
+    final surfVar = isDark ? darkSurfaceVariant : surfaceVariant;
+    final surfCont = isDark ? darkSurfaceContainer : surfaceContainer;
+    final surfHigh = isDark ? darkSurfaceContainerHigh : surfaceContainerHigh;
+    final fg = isDark ? darkOnSurface : onSurface;
+    final fgVar = isDark ? darkOnSurfaceVariant : onSurfaceVariant;
+    final line = isDark ? darkOutline : outline;
+    final lineVar = isDark ? darkOutlineVariant : outlineVariant;
+    // Dark mode uses electric volt (#C6FF00) on near-black; light mode uses
+    // high-contrast athletic green (#008A36) so green text/icons never merge
+    // into white backgrounds.
+    final schemePrimary = isDark ? volt : voltInk;
+    final onSchemePrimary = isDark ? darkBackground : Colors.white;
+
+    final colorScheme = ColorScheme(
+      brightness: isDark ? Brightness.dark : Brightness.light,
+      primary: schemePrimary,
+      onPrimary: onSchemePrimary,
+      primaryContainer: isDark ? darkPrimaryContainer : primaryContainer,
+      onPrimaryContainer: isDark ? darkOnPrimaryContainer : onPrimaryContainer,
+      secondary: blaze,
+      onSecondary: Colors.white,
+      secondaryContainer: isDark ? darkSecondaryContainer : secondaryContainer,
+      onSecondaryContainer: isDark ? const Color(0xFFFFD2BF) : onSecondaryContainer,
+      tertiary: isDark ? surge : const Color(0xFF0091A8),
       onTertiary: darkBackground,
-      tertiaryContainer: Color(0xFF0D2818),
-      onTertiaryContainer: darkSuccess,
-      error: darkError,
-      onError: darkBackground,
-      errorContainer: Color(0xFF491110),
-      onErrorContainer: darkError,
-      surface: darkSurface,
-      onSurface: darkOnSurface,
-      surfaceContainerHighest: darkSurfaceContainerHigh,
-      onSurfaceVariant: darkOnSurfaceVariant,
-      outline: darkOutline,
-      outlineVariant: darkOutlineVariant,
-      shadow: darkShadow,
-      scrim: darkShadow,
+      tertiaryContainer: isDark ? const Color(0xFF00363D) : const Color(0xFFD5F8FF),
+      onTertiaryContainer: isDark ? const Color(0xFFB3F3FF) : const Color(0xFF00363D),
+      error: pulse,
+      onError: Colors.white,
+      errorContainer: isDark ? const Color(0xFF4A0A17) : errorContainer,
+      onErrorContainer: isDark ? const Color(0xFFFFB3C1) : const Color(0xFF5C0016),
+      surface: surf,
+      onSurface: fg,
+      onSurfaceVariant: fgVar,
+      surfaceContainerLowest: bg,
+      surfaceContainerLow: surf,
+      surfaceContainer: surfVar,
+      surfaceContainerHigh: surfCont,
+      surfaceContainerHighest: surfHigh,
+      outline: line,
+      outlineVariant: lineVar,
+      shadow: Colors.black,
+      scrim: Colors.black,
+      inverseSurface: isDark ? darkOnSurface : darkSurface,
+      onInverseSurface: isDark ? darkBackground : darkOnSurface,
+      inversePrimary: isDark ? voltInk : volt,
     );
 
-    final textTheme = _buildTextTheme(isDark: true);
-    final dataTextTheme = _buildDataTextTheme(isDark: true);
+    final textTheme = _buildTextTheme(isDark: isDark);
+    final dataTextTheme = _buildDataTextTheme(isDark: isDark);
+
+    final ctaStyle = GoogleFonts.inter(
+      fontSize: 15,
+      fontWeight: FontWeight.w900,
+      letterSpacing: 1.2,
+    );
+    final buttonShape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusMd));
 
     return ThemeData(
       useMaterial3: true,
-      brightness: brightness,
+      brightness: colorScheme.brightness,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: darkBackground,
+      scaffoldBackgroundColor: bg,
+      canvasColor: bg,
       textTheme: textTheme,
-      fontFamily: GoogleFonts.ibmPlexSans().fontFamily,
+      primaryTextTheme: textTheme,
+      splashFactory: InkSparkle.splashFactory,
 
-      // ═══ APP BAR ═══
       appBarTheme: AppBarTheme(
-        backgroundColor: Colors.transparent,
-        foregroundColor: darkOnBackground,
+        backgroundColor: bg,
+        foregroundColor: fg,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
-        centerTitle: false,
         scrolledUnderElevation: 0,
-        surfaceTintColor: Colors.transparent,
-        titleTextStyle: GoogleFonts.spaceGrotesk(
-          fontSize: 22,
-          fontWeight: FontWeight.w500,
-          color: darkOnBackground,
-          letterSpacing: 0,
-          height: 1.27,
-        ),
-        toolbarHeight: 56,
-        actionsIconTheme: IconThemeData(
-          size: 22,
-          color: darkOnSurfaceVariant,
-        ),
+        centerTitle: false,
+        titleTextStyle: GoogleFonts.bebasNeue(fontSize: 30, letterSpacing: 1.4, color: fg),
+        iconTheme: IconThemeData(color: fg, size: 24),
+        actionsIconTheme: IconThemeData(color: fg, size: 24),
       ),
 
-      // ═══ CARDS ═══
       cardTheme: CardThemeData(
-        elevation: 0,
-        color: darkSurface,
+        color: surf,
         surfaceTintColor: Colors.transparent,
-        shadowColor: darkShadow,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(radiusMd),
-          side: BorderSide(color: darkOutlineVariant, width: 1),
-        ),
+        elevation: 0,
         margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radiusLg),
+          side: BorderSide(color: lineVar),
+        ),
       ),
 
-      // ═══ BUTTONS ═══
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: darkPrimary,
-          foregroundColor: darkBackground,
+          backgroundColor: schemePrimary,
+          foregroundColor: onSchemePrimary,
+          disabledBackgroundColor: surfCont,
+          disabledForegroundColor: fgVar,
           elevation: 0,
-          shadowColor: darkShadow,
+          minimumSize: const Size(64, 52),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-          minimumSize: const Size(0, 48),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusSm)),
-          textStyle: GoogleFonts.ibmPlexSans(
-            fontSize: 15,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.2,
-          ),
-        ).copyWith(
-          overlayColor: WidgetStateProperty.resolveWith<Color?>(
-            (states) => states.contains(WidgetState.pressed)
-                ? darkPrimaryDark.withValues(alpha: 0.3)
-                : states.contains(WidgetState.hovered)
-                    ? darkPrimaryDark.withValues(alpha: 0.1)
-                    : null,
-          ),
+          shape: buttonShape,
+          textStyle: ctaStyle,
         ),
       ),
-
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: darkPrimary,
-          foregroundColor: darkBackground,
-          elevation: 0,
+          backgroundColor: schemePrimary,
+          foregroundColor: onSchemePrimary,
+          minimumSize: const Size(64, 52),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-          minimumSize: const Size(0, 48),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusSm)),
-          textStyle: GoogleFonts.ibmPlexSans(
-            fontSize: 15,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.2,
-          ),
+          shape: buttonShape,
+          textStyle: ctaStyle,
         ),
       ),
-
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: darkPrimary,
-          side: BorderSide(color: darkOutline, width: 1.5),
+          foregroundColor: fg,
+          minimumSize: const Size(64, 52),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-          minimumSize: const Size(0, 48),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusSm)),
-          textStyle: GoogleFonts.ibmPlexSans(
-            fontSize: 15,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.2,
-          ),
-        ).copyWith(
-          backgroundColor: WidgetStateProperty.resolveWith<Color?>(
-            (states) => states.contains(WidgetState.hovered)
-                ? darkPrimaryContainer
-                : states.contains(WidgetState.pressed)
-                    ? darkPrimaryContainer.withValues(alpha: 0.7)
-                    : Colors.transparent,
-          ),
+          side: BorderSide(color: schemePrimary.withValues(alpha: 0.65), width: 1.5),
+          shape: buttonShape,
+          textStyle: ctaStyle,
         ),
       ),
-
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: darkPrimary,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          minimumSize: const Size(0, 40),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusSm)),
-          textStyle: GoogleFonts.ibmPlexSans(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.2,
-          ),
-        ).copyWith(
-          backgroundColor: WidgetStateProperty.resolveWith<Color?>(
-            (states) => states.contains(WidgetState.hovered)
-                ? darkPrimaryContainer
-                : states.contains(WidgetState.pressed)
-                    ? darkPrimaryContainer.withValues(alpha: 0.7)
-                    : Colors.transparent,
-          ),
+          foregroundColor: schemePrimary,
+          textStyle: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w800, letterSpacing: 0.6),
+          shape: buttonShape,
         ),
       ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(foregroundColor: fg),
+      ),
 
-      // ═══ INPUT FIELDS ═══
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: darkSurface,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        fillColor: surfVar,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusSm),
-          borderSide: BorderSide(color: darkOutlineVariant, width: 1),
+          borderRadius: BorderRadius.circular(radiusMd),
+          borderSide: BorderSide(color: lineVar),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusSm),
-          borderSide: BorderSide(color: darkOutlineVariant, width: 1),
+          borderRadius: BorderRadius.circular(radiusMd),
+          borderSide: BorderSide(color: lineVar),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusSm),
-          borderSide: BorderSide(color: darkPrimary, width: 2),
+          borderRadius: BorderRadius.circular(radiusMd),
+          borderSide: BorderSide(color: isDark ? volt : onBackground, width: 2),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusSm),
-          borderSide: BorderSide(color: darkError, width: 1),
+          borderRadius: BorderRadius.circular(radiusMd),
+          borderSide: const BorderSide(color: pulse),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusSm),
-          borderSide: BorderSide(color: darkError, width: 2),
+          borderRadius: BorderRadius.circular(radiusMd),
+          borderSide: const BorderSide(color: pulse, width: 2),
         ),
-        disabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusSm),
-          borderSide: BorderSide(color: darkOutlineVariant, width: 1),
+        labelStyle: GoogleFonts.inter(color: fgVar, fontWeight: FontWeight.w500),
+        floatingLabelStyle: GoogleFonts.inter(
+          color: isDark ? volt : onBackground,
+          fontWeight: FontWeight.w700,
         ),
-        labelStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 14,
-          fontWeight: FontWeight.w400,
-          color: darkOnSurfaceVariant,
-        ),
-        hintStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 14,
-          fontWeight: FontWeight.w400,
-          color: Color(0xFF6E7681),
-        ),
-        floatingLabelStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 12,
-          fontWeight: FontWeight.w500,
-          color: darkPrimary,
-        ),
-        errorStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 11,
-          fontWeight: FontWeight.w400,
-          color: darkError,
-        ),
-        floatingLabelBehavior: FloatingLabelBehavior.auto,
-        alignLabelWithHint: true,
+        hintStyle: GoogleFonts.inter(color: fgVar.withValues(alpha: 0.7)),
+        prefixIconColor: fgVar,
+        suffixIconColor: fgVar,
       ),
 
-      // ═══ CHIPS ═══
       chipTheme: ChipThemeData(
-        backgroundColor: darkSurfaceContainer,
-        disabledColor: darkSurfaceContainerHigh,
-        selectedColor: darkPrimaryContainer,
-        secondarySelectedColor: darkPrimaryContainer,
+        backgroundColor: surfVar,
+        selectedColor: schemePrimary,
+        disabledColor: surfCont,
+        side: BorderSide(color: lineVar),
+        labelStyle: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: fg),
+        secondaryLabelStyle:
+            GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w800, color: onSchemePrimary),
+        checkmarkColor: onSchemePrimary,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        labelStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 12,
-          fontWeight: FontWeight.w500,
-          color: darkOnSurface,
-          letterSpacing: 0.3,
-        ),
-        secondaryLabelStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 12,
-          fontWeight: FontWeight.w500,
-          color: darkBackground,
-        ),
-        brightness: brightness,
-        elevation: 0,
-        pressElevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(radiusFull),
-          side: BorderSide(color: darkOutlineVariant, width: 1),
-        ),
-        side: BorderSide(color: darkOutlineVariant, width: 1),
-        showCheckmark: false,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusFull)),
       ),
 
-      // ═══ DIVIDER ═══
-      dividerTheme: DividerThemeData(
-        color: darkOutlineVariant,
-        thickness: 1,
-        space: 1,
-      ),
+      dividerTheme: DividerThemeData(color: lineVar, thickness: 1, space: 1),
 
-      // ═══ LIST TILES ═══
       listTileTheme: ListTileThemeData(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusSm)),
-        tileColor: Colors.transparent,
-        selectedTileColor: darkPrimaryContainer,
-        iconColor: darkOnSurfaceVariant,
-        textColor: darkOnSurface,
-        titleTextStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 16,
-          fontWeight: FontWeight.w500,
-          color: darkOnSurface,
-          height: 1.5,
-        ),
-        subtitleTextStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 13,
-          fontWeight: FontWeight.w400,
-          color: darkOnSurfaceVariant,
-          height: 1.38,
-        ),
-        dense: true,
-        horizontalTitleGap: 12,
-        minLeadingWidth: 40,
+        iconColor: fgVar,
+        textColor: fg,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusMd)),
+        titleTextStyle: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600, color: fg),
+        subtitleTextStyle: GoogleFonts.inter(fontSize: 13, color: fgVar),
       ),
 
-      // ═══ NAVIGATION BAR ═══
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: darkSurface.withValues(alpha: 0.85),
+        backgroundColor: isDark ? const Color(0xFF0E0F12) : surf,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: darkPrimaryContainer,
-        indicatorShape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(radiusSm)),
-        ),
-        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-        height: 72,
         elevation: 0,
-        shadowColor: darkShadow,
-        labelTextStyle: WidgetStateProperty.all(
-          GoogleFonts.ibmPlexSans(
+        height: 72,
+        indicatorColor: schemePrimary,
+        indicatorShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusMd)),
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return IconThemeData(color: selected ? onSchemePrimary : fgVar, size: 24);
+        }),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return GoogleFonts.inter(
             fontSize: 11,
-            fontWeight: FontWeight.w500,
-            letterSpacing: 0.3,
-          ),
-        ),
+            fontWeight: selected ? FontWeight.w900 : FontWeight.w600,
+            letterSpacing: 0.6,
+            color: selected ? schemePrimary : fgVar,
+          );
+        }),
       ),
 
-      // ═══ BOTTOM SHEET ═══
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: darkSurface,
+        backgroundColor: surf,
         surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        shadowColor: darkShadowStrong,
+        modalBackgroundColor: surf,
+        showDragHandle: false,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(radiusXl)),
         ),
-        modalBackgroundColor: darkSurface,
-        modalElevation: 0,
-        modalBarrierColor: darkShadowStrong,
-        constraints: BoxConstraints(minWidth: double.infinity),
       ),
 
-      // ═══ DIALOG ═══
       dialogTheme: DialogThemeData(
-        backgroundColor: darkSurface,
+        backgroundColor: surf,
         surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        shadowColor: darkShadowStrong,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusXl)),
-        titleTextStyle: GoogleFonts.spaceGrotesk(
-          fontSize: 22,
-          fontWeight: FontWeight.w500,
-          color: darkOnSurface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radiusXl),
+          side: BorderSide(color: lineVar),
         ),
-        contentTextStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 15,
-          fontWeight: FontWeight.w400,
-          color: darkOnSurfaceVariant,
-        ),
+        titleTextStyle: GoogleFonts.bebasNeue(fontSize: 28, letterSpacing: 1.2, color: fg),
+        contentTextStyle: GoogleFonts.inter(fontSize: 14, color: fgVar, height: 1.5),
       ),
 
-      // ═══ SNACK BAR ═══
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: darkOnSurface.withValues(alpha: 0.9),
-        contentTextStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 14,
-          fontWeight: FontWeight.w400,
-          color: darkBackground,
-        ),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusSm)),
         behavior: SnackBarBehavior.floating,
-        elevation: 4,
-      ),
-
-      // ═══ FLOATING ACTION BUTTON ═══
-      floatingActionButtonTheme: FloatingActionButtonThemeData(
-        backgroundColor: darkPrimary,
-        foregroundColor: darkBackground,
-        elevation: 4,
-        focusElevation: 6,
-        hoverElevation: 6,
-        highlightElevation: 8,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusLg)),
-        extendedTextStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 15,
-          fontWeight: FontWeight.w600,
+        backgroundColor: isDark ? darkSurfaceContainer : darkSurface,
+        contentTextStyle:
+            GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: darkOnSurface),
+        actionTextColor: volt,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radiusMd),
+          side: BorderSide(color: volt.withValues(alpha: 0.35)),
         ),
       ),
 
-      // ═══ SEGMENTED BUTTON ═══
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: schemePrimary,
+        foregroundColor: onSchemePrimary,
+        elevation: 0,
+        focusElevation: 0,
+        hoverElevation: 0,
+        highlightElevation: 0,
+        extendedTextStyle: ctaStyle,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusMd)),
+      ),
+
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: ButtonStyle(
-          backgroundColor: WidgetStateProperty.resolveWith<Color?>(
-            (states) => states.contains(WidgetState.selected)
-                ? darkPrimaryContainer
-                : Colors.transparent,
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected) ? schemePrimary : surfVar,
           ),
-          foregroundColor: WidgetStateProperty.resolveWith<Color?>(
-            (states) => states.contains(WidgetState.selected)
-                ? darkPrimary
-                : darkOnSurfaceVariant,
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected) ? onSchemePrimary : fg,
           ),
-          side: WidgetStateProperty.resolveWith<BorderSide?>(
-            (states) => states.contains(WidgetState.selected)
-                ? BorderSide(color: darkPrimary, width: 1.5)
-                : BorderSide(color: darkOutlineVariant, width: 1),
+          side: WidgetStatePropertyAll(BorderSide(color: lineVar)),
+          textStyle: WidgetStatePropertyAll(
+            GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w800, letterSpacing: 0.4),
           ),
-          shape: WidgetStateProperty.all(
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusSm)),
-          ),
-          textStyle: WidgetStateProperty.all(
-            GoogleFonts.ibmPlexSans(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          padding: WidgetStateProperty.all(
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          shape: WidgetStatePropertyAll(
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusMd)),
           ),
         ),
       ),
 
-      // ═══ SWITCH ═══
       switchTheme: SwitchThemeData(
-        thumbColor: WidgetStateProperty.resolveWith<Color?>(
-          (states) => states.contains(WidgetState.selected)
-              ? Colors.white
-              : Colors.grey.shade400,
+        thumbColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? onSchemePrimary : fgVar,
         ),
-        trackColor: WidgetStateProperty.resolveWith<Color?>(
-          (states) => states.contains(WidgetState.selected)
-              ? darkPrimary
-              : darkSurfaceContainerHigh,
+        trackColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? schemePrimary : surfCont,
         ),
-        trackOutlineColor: WidgetStateProperty.resolveWith<Color?>(
-          (states) => states.contains(WidgetState.selected)
-              ? darkPrimary
-              : Colors.transparent,
-        ),
-        overlayColor: WidgetStateProperty.resolveWith<Color?>(
-          (states) => states.contains(WidgetState.hovered)
-              ? darkPrimary.withValues(alpha: 0.1)
-              : null,
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? schemePrimary : line,
         ),
       ),
-
-      // ═══ CHECKBOX ═══
       checkboxTheme: CheckboxThemeData(
-        fillColor: WidgetStateProperty.resolveWith<Color?>(
-          (states) => states.contains(WidgetState.selected)
-              ? darkPrimary
-              : Colors.transparent,
+        fillColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? schemePrimary : Colors.transparent,
         ),
-        checkColor: WidgetStateProperty.all(darkBackground),
-        side: BorderSide(color: darkOutline, width: 1.5),
+        checkColor: WidgetStatePropertyAll(onSchemePrimary),
+        side: BorderSide(color: line, width: 1.5),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusXs)),
-        overlayColor: WidgetStateProperty.resolveWith<Color?>(
-          (states) => states.contains(WidgetState.hovered)
-              ? darkPrimary.withValues(alpha: 0.1)
-              : null,
-        ),
       ),
-
-      // ═══ RADIO ═══
       radioTheme: RadioThemeData(
-        fillColor: WidgetStateProperty.resolveWith<Color?>(
-          (states) => states.contains(WidgetState.selected)
-              ? darkPrimary
-              : darkOnSurfaceVariant,
+        fillColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? schemePrimary : line,
         ),
       ),
-
-      // ═══ SLIDER ═══
       sliderTheme: SliderThemeData(
-        activeTrackColor: darkPrimary,
-        inactiveTrackColor: darkPrimaryContainer,
-        thumbColor: darkPrimary,
-        overlayColor: darkPrimary.withValues(alpha: 0.12),
-        valueIndicatorColor: darkPrimary,
-        valueIndicatorTextStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: darkBackground,
-        ),
+        activeTrackColor: schemePrimary,
+        inactiveTrackColor: surfCont,
+        thumbColor: schemePrimary,
+        overlayColor: schemePrimary.withValues(alpha: 0.18),
+        valueIndicatorColor: schemePrimary,
+        valueIndicatorTextStyle:
+            GoogleFonts.oswald(color: onSchemePrimary, fontWeight: FontWeight.w700),
         trackHeight: 6,
-        thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 10),
-        overlayShape: const RoundSliderOverlayShape(overlayRadius: 20),
       ),
-
-      // ═══ PROGRESS INDICATOR ═══
       progressIndicatorTheme: ProgressIndicatorThemeData(
-        color: darkPrimary,
-        linearTrackColor: darkPrimaryContainer,
-        circularTrackColor: darkPrimaryContainer,
+        color: schemePrimary,
+        linearTrackColor: surfCont,
+        circularTrackColor: surfCont,
         linearMinHeight: 8,
-        borderRadius: BorderRadius.circular(radiusFull),
       ),
-
-      // ═══ TAB BAR ═══
       tabBarTheme: TabBarThemeData(
-        labelColor: darkPrimary,
-        unselectedLabelColor: darkOnSurfaceVariant,
-        indicatorColor: darkPrimary,
-        indicatorSize: TabBarIndicatorSize.label,
-        labelStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
+        labelColor: onSchemePrimary,
+        unselectedLabelColor: fgVar,
+        indicator: BoxDecoration(
+          color: schemePrimary,
+          borderRadius: BorderRadius.circular(radiusFull),
         ),
-        unselectedLabelStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 14,
-          fontWeight: FontWeight.w500,
-        ),
+        indicatorSize: TabBarIndicatorSize.tab,
         dividerColor: Colors.transparent,
-        overlayColor: WidgetStateProperty.resolveWith<Color?>(
-          (states) => states.contains(WidgetState.hovered)
-              ? darkPrimaryContainer
-              : null,
-        ),
+        labelStyle: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w900, letterSpacing: 0.6),
+        unselectedLabelStyle: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600),
       ),
-
-      // ═══ TOOLTIP ═══
       tooltipTheme: TooltipThemeData(
         decoration: BoxDecoration(
-          color: darkOnSurface.withValues(alpha: 0.9),
-          borderRadius: BorderRadius.circular(radiusXs),
+          color: darkSurfaceContainer,
+          borderRadius: BorderRadius.circular(radiusSm),
+          border: Border.all(color: volt.withValues(alpha: 0.4)),
         ),
-        textStyle: GoogleFonts.ibmPlexSans(
-          fontSize: 12,
-          fontWeight: FontWeight.w400,
-          color: darkBackground,
-        ),
+        textStyle: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: darkOnSurface),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        preferBelow: true,
-        verticalOffset: 8,
         waitDuration: const Duration(milliseconds: 500),
       ),
 
-      // ═══ EXTENSIONS ═══
       extensions: <ThemeExtension<dynamic>>[
         _DataTextThemeExtension(dataTextTheme),
       ],
@@ -1335,9 +596,9 @@ class AppTheme {
   }
 }
 
-// ══════════════════════════════════════════════════════════════════════════════
+// ════════════════════════════════════════════════════════════════════════════
 // THEME EXTENSIONS
-// ══════════════════════════════════════════════════════════════════════════════
+// ════════════════════════════════════════════════════════════════════════════
 
 class _DataTextThemeExtension extends ThemeExtension<_DataTextThemeExtension> {
   final TextTheme dataTextTheme;
@@ -1357,5 +618,7 @@ class _DataTextThemeExtension extends ThemeExtension<_DataTextThemeExtension> {
 }
 
 extension DataTextTheme on BuildContext {
-  TextTheme get dataTextTheme => Theme.of(this).extension<_DataTextThemeExtension>()?.dataTextTheme ?? Theme.of(this).textTheme;
+  TextTheme get dataTextTheme =>
+      Theme.of(this).extension<_DataTextThemeExtension>()?.dataTextTheme ??
+      Theme.of(this).textTheme;
 }

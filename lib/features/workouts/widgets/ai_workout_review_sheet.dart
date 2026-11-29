@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../core/theme/app_theme.dart'
     show AppTheme;
+import '../../../../../features/shared/presentation/widgets/energy_widgets.dart';
 import '../../../../../features/shared/presentation/widgets/ui_components_export.dart';
 import '../domain/entities/workout_entity.dart'
     show WorkoutEntity;
@@ -79,11 +80,12 @@ class _AiWorkoutReviewSheet extends ConsumerWidget {
       initialChildSize: 0.95,
       minChildSize: 0.7,
       maxChildSize: 0.95,
-      builder: (context, scrollController) => Container(
-        decoration: BoxDecoration(
-          color: theme.colorScheme.surface,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(AppTheme.radiusXl)),
-        ),
+      builder: (context, scrollController) => CelebrationBurst(
+        child: Container(
+          decoration: BoxDecoration(
+            color: theme.colorScheme.surface,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(AppTheme.radiusXl)),
+          ),
         child: Column(
           children: [
             // Handle bar
@@ -122,7 +124,7 @@ class _AiWorkoutReviewSheet extends ConsumerWidget {
                           children: [
                             Text(
                               'AI Workout Review',
-                              style: GoogleFonts.spaceGrotesk(
+                              style: GoogleFonts.bebasNeue(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w500,
                                 color: theme.colorScheme.onSurface,
@@ -130,7 +132,7 @@ class _AiWorkoutReviewSheet extends ConsumerWidget {
                             ),
                             Text(
                               workout.title,
-                              style: GoogleFonts.ibmPlexSans(
+                              style: GoogleFonts.inter(
                                 fontSize: 14,
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
@@ -141,7 +143,7 @@ class _AiWorkoutReviewSheet extends ConsumerWidget {
                       const Spacer(),
                       Text(
                         '${aiScore.toStringAsFixed(1)}/10',
-                        style: GoogleFonts.jetBrainsMono(
+                        style: GoogleFonts.oswald(
                           fontSize: 28,
                           fontWeight: FontWeight.w700,
                           color: _getScoreColor(aiScore),
@@ -240,7 +242,7 @@ class _AiWorkoutReviewSheet extends ConsumerWidget {
                                 children: [
                                   Text(
                                     'Balance Score',
-                                    style: GoogleFonts.ibmPlexSans(
+                                    style: GoogleFonts.inter(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w600,
                                       color: theme.colorScheme.onSurfaceVariant,
@@ -249,7 +251,7 @@ class _AiWorkoutReviewSheet extends ConsumerWidget {
                                   const SizedBox(height: 4),
                                   Text(
                                     '${balanceScore.round()}%',
-                                    style: GoogleFonts.jetBrainsMono(
+                                    style: GoogleFonts.oswald(
                                       fontSize: 28,
                                       fontWeight: FontWeight.w700,
                                       color: _getBalanceColor(balanceScore),
@@ -265,7 +267,7 @@ class _AiWorkoutReviewSheet extends ConsumerWidget {
                                 children: [
                                   Text(
                                     'Recovery Estimate',
-                                    style: GoogleFonts.ibmPlexSans(
+                                    style: GoogleFonts.inter(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w600,
                                       color: theme.colorScheme.onSurfaceVariant,
@@ -279,7 +281,7 @@ class _AiWorkoutReviewSheet extends ConsumerWidget {
                                       const SizedBox(width: 4),
                                       Text(
                                         '${recoveryHours}h',
-                                        style: GoogleFonts.jetBrainsMono(
+                                        style: GoogleFonts.oswald(
                                           fontSize: 20,
                                           fontWeight: FontWeight.w700,
                                           color: theme.colorScheme.onSurface,
@@ -336,25 +338,21 @@ class _AiWorkoutReviewSheet extends ConsumerWidget {
                   const SizedBox(height: AppTheme.space4),
 
                   // Dismiss Button
-                  SizedBox(
-                    width: double.infinity,
-                    child: FilledButton(
-                      onPressed: () {
-                        Navigator.pop(context);
-                        onDismissed();
-                      },
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size(double.infinity, 52),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
-                      ),
-                      child: const Text('Continue'),
-                    ),
+                  VoltButton(
+                    label: 'Continue',
+                    icon: Icons.bolt_rounded,
+                    pulse: true,
+                    onPressed: () {
+                      Navigator.pop(context);
+                      onDismissed();
+                    },
                   ),
                 ],
               ),
             ),
           ],
         ),
+      ),
       ),
     );
   }
@@ -394,15 +392,15 @@ class _AiWorkoutReviewSheet extends ConsumerWidget {
   }
 
   Color _getScoreColor(num score) {
-    if (score >= 8) return const Color(0xFF007A33);
-    if (score >= 6) return const Color(0xFFB8860B);
-    return const Color(0xFFC62828);
+    if (score >= 8) return AppTheme.primaryGreen;
+    if (score >= 6) return AppTheme.ember;
+    return AppTheme.pulse;
   }
 
   Color _getBalanceColor(int balance) {
-    if (balance >= 70) return const Color(0xFF007A33);
-    if (balance >= 40) return const Color(0xFFB8860B);
-    return const Color(0xFFC62828);
+    if (balance >= 70) return AppTheme.primaryGreen;
+    if (balance >= 40) return AppTheme.ember;
+    return AppTheme.pulse;
   }
 
   Color _getMuscleColor(String muscle) {
@@ -452,7 +450,7 @@ class _ScoreBreakdownCard extends StatelessWidget {
         children: [
           Text(
             '$score',
-            style: GoogleFonts.jetBrainsMono(
+            style: GoogleFonts.oswald(
               fontSize: 24,
               fontWeight: FontWeight.w700,
               color: color,
@@ -461,7 +459,7 @@ class _ScoreBreakdownCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             label,
-            style: GoogleFonts.ibmPlexSans(
+            style: GoogleFonts.inter(
               fontSize: 11,
               fontWeight: FontWeight.w500,
               color: theme.colorScheme.onSurfaceVariant,
@@ -502,7 +500,7 @@ class _PrCard extends StatelessWidget {
               children: [
                 Text(
                   'New ${pr.recordType} PR!',
-                  style: GoogleFonts.ibmPlexSans(
+                  style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: theme.colorScheme.onSurface,
@@ -510,7 +508,7 @@ class _PrCard extends StatelessWidget {
                 ),
                 Text(
                   '${pr.exerciseName}: ${pr.value.toStringAsFixed(1)} ${pr.unit}',
-                  style: GoogleFonts.ibmPlexSans(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -527,7 +525,7 @@ class _PrCard extends StatelessWidget {
             ),
             child: Text(
               '+${pr.improvementPct.toStringAsFixed(1)}%',
-              style: GoogleFonts.jetBrainsMono(
+              style: GoogleFonts.oswald(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: Colors.amber.shade700,
@@ -580,7 +578,7 @@ class _MuscleVolumeBar extends StatelessWidget {
                   const SizedBox(width: AppTheme.space2),
                   Text(
                     muscle,
-                    style: GoogleFonts.ibmPlexSans(
+                    style: GoogleFonts.inter(
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
                     ),
@@ -589,7 +587,7 @@ class _MuscleVolumeBar extends StatelessWidget {
               ),
               Text(
                 volumeText,
-                style: GoogleFonts.jetBrainsMono(
+                style: GoogleFonts.oswald(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: theme.colorScheme.onSurface,
@@ -651,34 +649,34 @@ class _VolumeOverloadCard extends StatelessWidget {
               Icon(
                 change >= 0 ? Icons.trending_up_rounded : Icons.trending_down_rounded,
                 size: 20,
-                color: change >= 0 ? const Color(0xFF007A33) : const Color(0xFFC62828),
+                color: change >= 0 ? AppTheme.primaryGreen : AppTheme.pulse,
               ),
               const SizedBox(width: AppTheme.space2),
               Text(
                 '${change >= 0 ? '+' : ''}${change.toStringAsFixed(1)}% vs last week',
-                style: GoogleFonts.ibmPlexSans(
+                style: GoogleFonts.inter(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: change >= 0 ? const Color(0xFF007A33) : const Color(0xFFC62828),
+                  color: change >= 0 ? AppTheme.primaryGreen : AppTheme.pulse,
                 ),
               ),
               const Spacer(),
               if (change > 20)
                 Badge(
                   label: '⚠️ High Overload',
-                  color: const Color(0xFFC62828),
+                  color: AppTheme.pulse,
                   backgroundColor: const Color(0xFFFDEDEC),
                 )
               else if (change > 10)
                 Badge(
                   label: 'Moderate Increase',
-                  color: const Color(0xFFB8860B),
+                  color: AppTheme.ember,
                   backgroundColor: const Color(0xFFFFF8E1),
                 )
               else
                 Badge(
                   label: 'Safe Progression',
-                  color: const Color(0xFF007A33),
+                  color: AppTheme.primaryGreen,
                   backgroundColor: const Color(0xFFE8F5E9),
                 ),
             ],
@@ -715,7 +713,7 @@ class _WeekVolumeCard extends StatelessWidget {
         children: [
           Text(
             label,
-            style: GoogleFonts.ibmPlexSans(
+            style: GoogleFonts.inter(
               fontSize: 11,
               fontWeight: FontWeight.w600,
               letterSpacing: 0.5,
@@ -725,7 +723,7 @@ class _WeekVolumeCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             '${(volume / 1000).toStringAsFixed(1)}k kg',
-            style: GoogleFonts.jetBrainsMono(
+            style: GoogleFonts.oswald(
               fontSize: 20,
               fontWeight: FontWeight.w700,
               color: color,
@@ -769,7 +767,7 @@ class _AiInsightsCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   insight.$1,
-                  style: GoogleFonts.ibmPlexSans(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
                     color: theme.colorScheme.onSurface,
                     height: 1.4,

@@ -39,7 +39,7 @@ class LeaderboardScreen extends ConsumerWidget {
             children: [
               Text(
                 'Weekly Standings',
-                style: GoogleFonts.spaceGrotesk(
+                style: GoogleFonts.bebasNeue(
                   fontSize: 20,
                   fontWeight: FontWeight.w500,
                 ),
@@ -62,7 +62,7 @@ class LeaderboardScreen extends ConsumerWidget {
                     const SizedBox(width: 4),
                     Text(
                       'This Week',
-                      style: GoogleFonts.ibmPlexSans(
+                      style: GoogleFonts.inter(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
                         color: theme.colorScheme.primary,
@@ -153,7 +153,7 @@ class LeaderboardScreen extends ConsumerWidget {
             ),
             error: (err, _) => Padding(
               padding: const EdgeInsets.symmetric(vertical: AppTheme.space8),
-              child: Center(child: Text('Error: $err', style: GoogleFonts.ibmPlexSans(color: theme.colorScheme.error))),
+              child: Center(child: Text('Error: $err', style: GoogleFonts.inter(color: theme.colorScheme.error))),
             ),
             data: (users) {
               if (users.isEmpty) {
@@ -291,7 +291,7 @@ class _HubCard extends StatelessWidget {
               Text(
                 title,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.spaceGrotesk(
+                style: GoogleFonts.bebasNeue(
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                   color: theme.colorScheme.onSurface,
@@ -301,7 +301,7 @@ class _HubCard extends StatelessWidget {
               Text(
                 subtitle,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.ibmPlexSans(
+                style: GoogleFonts.inter(
                   fontSize: 10,
                   fontWeight: FontWeight.w500,
                   color: theme.colorScheme.onSurfaceVariant,
@@ -461,7 +461,7 @@ class _PodiumColumn extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           user.name.split(' ').first,
-          style: GoogleFonts.ibmPlexSans(
+          style: GoogleFonts.inter(
             fontWeight: FontWeight.w600,
             fontSize: isCenter ? 13 : 11,
             color: theme.colorScheme.onSurface,
@@ -471,7 +471,7 @@ class _PodiumColumn extends StatelessWidget {
         ),
         Text(
           '${user.xp} XP',
-          style: GoogleFonts.jetBrainsMono(
+          style: GoogleFonts.oswald(
             fontSize: 10,
             fontWeight: FontWeight.w600,
             color: theme.colorScheme.onSurfaceVariant,
@@ -491,7 +491,7 @@ class _PodiumColumn extends StatelessWidget {
           ),
           child: Text(
             rankBadge,
-            style: GoogleFonts.ibmPlexSans(
+            style: GoogleFonts.inter(
               fontWeight: FontWeight.w700,
               fontSize: 12,
               color: rankColor,
@@ -548,7 +548,7 @@ class _UserRankTile extends StatelessWidget {
             width: 32,
             child: Text(
               '#${user.rank}',
-              style: GoogleFonts.jetBrainsMono(
+              style: GoogleFonts.oswald(
                 fontWeight: FontWeight.w800,
                 fontSize: 14,
                 color: user.rank <= 3
@@ -578,7 +578,7 @@ class _UserRankTile extends StatelessWidget {
                     Flexible(
                       child: Text(
                         user.name,
-                        style: GoogleFonts.ibmPlexSans(
+                        style: GoogleFonts.inter(
                           fontWeight: user.isCurrentUser ? FontWeight.w700 : FontWeight.w600,
                           fontSize: 13,
                           color: user.isCurrentUser ? theme.colorScheme.primary : theme.colorScheme.onSurface,
@@ -599,7 +599,7 @@ class _UserRankTile extends StatelessWidget {
                 ),
                 Text(
                   '${user.totalWorkouts} workouts · ${user.currentStreak}d streak',
-                  style: GoogleFonts.ibmPlexSans(
+                  style: GoogleFonts.inter(
                     fontSize: 11,
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -615,7 +615,7 @@ class _UserRankTile extends StatelessWidget {
               const SizedBox(width: 6),
               Text(
                 metricValue,
-                style: GoogleFonts.jetBrainsMono(
+                style: GoogleFonts.oswald(
                   fontWeight: FontWeight.w700,
                   fontSize: 13,
                   color: theme.colorScheme.onSurface,
@@ -733,7 +733,7 @@ class _ChallengeCard extends StatelessWidget {
                   children: [
                     Text(
                       challenge.title,
-                      style: GoogleFonts.spaceGrotesk(
+                      style: GoogleFonts.bebasNeue(
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                         color: theme.colorScheme.onSurface,
@@ -743,7 +743,7 @@ class _ChallengeCard extends StatelessWidget {
                       const SizedBox(width: 6),
                       Badge(
                         label: 'CLAIMED',
-                        color: const Color(0xFF007A33),
+                        color: AppTheme.primaryGreen,
                         backgroundColor: const Color(0xFFE8F5E9),
                       ),
                     ],
@@ -752,7 +752,7 @@ class _ChallengeCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   challenge.description,
-                  style: GoogleFonts.ibmPlexSans(
+                  style: GoogleFonts.inter(
                     fontSize: 12,
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -774,7 +774,7 @@ class _ChallengeCard extends StatelessWidget {
                   children: [
                     Text(
                       '${(challenge.progress * 100).round()}%',
-                      style: GoogleFonts.jetBrainsMono(
+                      style: GoogleFonts.oswald(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                         color: theme.colorScheme.onSurfaceVariant,
@@ -782,7 +782,7 @@ class _ChallengeCard extends StatelessWidget {
                     ),
                     Text(
                       '+${challenge.xpReward} XP',
-                      style: GoogleFonts.jetBrainsMono(
+                      style: GoogleFonts.oswald(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                         color: challenge.color,
@@ -798,15 +798,15 @@ class _ChallengeCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
-                color: const Color(0xFF007A33).withValues(alpha: 0.12),
+                color: AppTheme.primaryGreen.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(AppTheme.radiusFull),
               ),
               child: Text(
                 'Claimed',
-                style: GoogleFonts.ibmPlexSans(
+                style: GoogleFonts.inter(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF007A33),
+                  color: AppTheme.primaryGreen,
                 ),
               ),
             )
@@ -820,7 +820,7 @@ class _ChallengeCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.radiusSm)),
               ),
-              child: Text('Claim', style: GoogleFonts.ibmPlexSans(fontSize: 11, fontWeight: FontWeight.w700)),
+              child: Text('Claim', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700)),
             ),
         ],
       ),
@@ -907,7 +907,7 @@ class _BadgeCard extends StatelessWidget {
         Text(
           badge.title,
           textAlign: TextAlign.center,
-          style: GoogleFonts.ibmPlexSans(
+          style: GoogleFonts.inter(
             fontSize: 10,
             fontWeight: isUnlocked ? FontWeight.w600 : FontWeight.w400,
             color: isUnlocked ? theme.colorScheme.onSurface : theme.colorScheme.onSurfaceVariant,

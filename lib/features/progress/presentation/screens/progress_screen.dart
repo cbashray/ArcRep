@@ -39,7 +39,7 @@ class ProgressScreen extends ConsumerWidget {
       ),
       body: workoutsAsync.when(
         loading: () => Center(child: CircularProgressIndicator(color: theme.colorScheme.primary)),
-        error: (e, _) => Center(child: Text('Error: $e', style: GoogleFonts.ibmPlexSans(color: theme.colorScheme.error))),
+        error: (e, _) => Center(child: Text('Error: $e', style: GoogleFonts.inter(color: theme.colorScheme.error))),
         data: (workouts) {
           final streak = streakAsync.valueOrNull ?? 0;
           final prs = prsAsync.valueOrNull ?? <PersonalRecordEntity>[];
@@ -250,7 +250,7 @@ class _OverviewStatCard extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(
               value,
-              style: GoogleFonts.jetBrainsMono(
+              style: GoogleFonts.oswald(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
                 color: theme.colorScheme.onSurface,
@@ -261,7 +261,7 @@ class _OverviewStatCard extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             label,
-            style: GoogleFonts.ibmPlexSans(
+            style: GoogleFonts.inter(
               fontSize: 10,
               fontWeight: FontWeight.w600,
               letterSpacing: 0.5,
@@ -343,7 +343,7 @@ class _VolumeLineChart extends StatelessWidget {
                         value >= 1000
                             ? '${(value / 1000).toStringAsFixed(1)}k'
                             : value.round().toString(),
-                        style: GoogleFonts.jetBrainsMono(
+                        style: GoogleFonts.oswald(
                           fontSize: 9,
                           fontWeight: FontWeight.w500,
                           color: theme.colorScheme.onSurfaceVariant,
@@ -366,7 +366,7 @@ class _VolumeLineChart extends StatelessWidget {
                       padding: const EdgeInsets.only(top: 6),
                       child: Text(
                         weeklyData[idx].label,
-                        style: GoogleFonts.ibmPlexSans(
+                        style: GoogleFonts.inter(
                           fontSize: 9,
                           fontWeight: FontWeight.w500,
                           color: theme.colorScheme.onSurfaceVariant,
@@ -386,7 +386,7 @@ class _VolumeLineChart extends StatelessWidget {
                     if (idx < 0 || idx >= weeklyData.length) return null;
                     return LineTooltipItem(
                       '${(weeklyData[idx].volume / 1000).toStringAsFixed(1)}k kg',
-                      GoogleFonts.ibmPlexSans(
+                      GoogleFonts.inter(
                         color: Colors.white,
                         fontWeight: FontWeight.w600,
                         fontSize: 11,
@@ -430,11 +430,15 @@ class _VolumeLineChart extends StatelessWidget {
     final result = <_WeeklyVolumePoint>[];
 
     for (int i = 11; i >= 0; i--) {
-      final weekStart = now.subtract(Duration(days: now.weekday - 1 + (i * 7)));
-      final weekEnd = weekStart.add(const Duration(days: 6));
+      // Midnight-aligned [Monday 00:00, next Monday 00:00) so no workout
+      // falls between weeks because of the current time-of-day.
+      final weekStart =
+          DateTime(now.year, now.month, now.day - (now.weekday - 1) - (i * 7));
+      final nextWeekStart =
+          DateTime(weekStart.year, weekStart.month, weekStart.day + 7);
 
       final weekWorkouts = workouts.where((w) {
-        return !w.date.isBefore(weekStart) && !w.date.isAfter(weekEnd);
+        return !w.date.isBefore(weekStart) && w.date.isBefore(nextWeekStart);
       }).toList();
 
       final volume = weekWorkouts.fold<double>(
@@ -522,7 +526,7 @@ class _WeightLineChart extends StatelessWidget {
                       padding: const EdgeInsets.only(right: 8),
                       child: Text(
                         '${value.toStringAsFixed(1)}kg',
-                        style: GoogleFonts.jetBrainsMono(
+                        style: GoogleFonts.oswald(
                           fontSize: 9,
                           fontWeight: FontWeight.w500,
                           color: theme.colorScheme.onSurfaceVariant,
@@ -545,7 +549,7 @@ class _WeightLineChart extends StatelessWidget {
                       padding: const EdgeInsets.only(top: 6),
                       child: Text(
                         weightData[idx].label,
-                        style: GoogleFonts.ibmPlexSans(
+                        style: GoogleFonts.inter(
                           fontSize: 9,
                           fontWeight: FontWeight.w500,
                           color: theme.colorScheme.onSurfaceVariant,
@@ -565,7 +569,7 @@ class _WeightLineChart extends StatelessWidget {
                     if (idx < 0 || idx >= weightData.length) return null;
                     return LineTooltipItem(
                       '${weightData[idx].weight.toStringAsFixed(1)} kg',
-                      GoogleFonts.ibmPlexSans(
+                      GoogleFonts.inter(
                         color: Colors.white,
                         fontWeight: FontWeight.w600,
                         fontSize: 11,
@@ -677,7 +681,7 @@ class _PrCard extends StatelessWidget {
               children: [
                 Text(
                   pr.exerciseName,
-                  style: GoogleFonts.ibmPlexSans(
+                  style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: theme.colorScheme.onSurface,
@@ -685,7 +689,7 @@ class _PrCard extends StatelessWidget {
                 ),
                 Text(
                   '${pr.recordType}: ${pr.value.toStringAsFixed(1)} ${pr.unit}',
-                  style: GoogleFonts.ibmPlexSans(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -702,7 +706,7 @@ class _PrCard extends StatelessWidget {
             ),
             child: Text(
               '${pr.value.toStringAsFixed(1)} ${pr.unit}',
-              style: GoogleFonts.jetBrainsMono(
+              style: GoogleFonts.oswald(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: Colors.amber.shade700,
@@ -773,7 +777,7 @@ class _MuscleVolumeChart extends StatelessWidget {
                         const SizedBox(width: AppTheme.space2),
                         Text(
                           entry.key,
-                          style: GoogleFonts.ibmPlexSans(
+                          style: GoogleFonts.inter(
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
                           ),
@@ -782,7 +786,7 @@ class _MuscleVolumeChart extends StatelessWidget {
                     ),
                     Text(
                       '${entry.value >= 1000 ? (entry.value / 1000).toStringAsFixed(1) : entry.value.round()} kg (${(pct * 100).toInt()}%)',
-                      style: GoogleFonts.jetBrainsMono(
+                      style: GoogleFonts.oswald(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: theme.colorScheme.onSurface,
@@ -845,15 +849,10 @@ class _ConsistencyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    // Calculate consistency metrics
-    final now = DateTime.now();
-    final last30Days = workouts.where((w) {
-      return now.difference(w.date).inDays <= 30;
-    }).length;
-
-    final last7Days = workouts.where((w) {
-      return now.difference(w.date).inDays <= 7;
-    }).length;
+    // Calculate consistency metrics (distinct active days, not workout count,
+    // so multiple sessions on one day can't exceed 100%).
+    final last30Days = _activeDaysWithin(workouts, 30);
+    final last7Days = _activeDaysWithin(workouts, 7);
 
     final consistencyScore = _calculateConsistency(workouts);
 
@@ -901,7 +900,7 @@ class _ConsistencyCard extends StatelessWidget {
                   children: [
                     Text(
                       'Consistency Score',
-                      style: GoogleFonts.ibmPlexSans(
+                      style: GoogleFonts.inter(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: theme.colorScheme.onSurfaceVariant,
@@ -910,7 +909,7 @@ class _ConsistencyCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       '$consistencyScore%',
-                      style: GoogleFonts.jetBrainsMono(
+                      style: GoogleFonts.oswald(
                         fontSize: 32,
                         fontWeight: FontWeight.w700,
                         color: _getConsistencyColor(consistencyScore),
@@ -926,7 +925,7 @@ class _ConsistencyCard extends StatelessWidget {
                   children: [
                     Text(
                       _getConsistencyLabel(consistencyScore),
-                      style: GoogleFonts.ibmPlexSans(
+                      style: GoogleFonts.inter(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: _getConsistencyColor(consistencyScore),
@@ -935,7 +934,7 @@ class _ConsistencyCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       _getConsistencyDescription(consistencyScore),
-                      style: GoogleFonts.ibmPlexSans(
+                      style: GoogleFonts.inter(
                         fontSize: 12,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -950,20 +949,31 @@ class _ConsistencyCard extends StatelessWidget {
     );
   }
 
+  /// Number of distinct calendar days with a workout in the last [days] days
+  /// (including today).
+  static int _activeDaysWithin(List<WorkoutEntity> workouts, int days) {
+    final now = DateTime.now();
+    final cutoff = DateTime(now.year, now.month, now.day - (days - 1));
+    return workouts
+        .where((w) => !w.date.isBefore(cutoff))
+        .map((w) => DateTime(w.date.year, w.date.month, w.date.day))
+        .toSet()
+        .length;
+  }
+
   int _calculateConsistency(List<WorkoutEntity> workouts) {
     if (workouts.isEmpty) return 0;
 
-    final now = DateTime.now();
-    final last90Days = workouts.where((w) => now.difference(w.date).inDays <= 90).length;
+    final last90Days = _activeDaysWithin(workouts, 90);
     final expected = 90 / 7 * 4; // 4 workouts per week
     return ((last90Days / expected) * 100).clamp(0, 100).round();
   }
 
   Color _getConsistencyColor(int score) {
-    if (score >= 80) return const Color(0xFF007A33);
-    if (score >= 60) return const Color(0xFFB8860B);
-    if (score >= 40) return const Color(0xFFE65100);
-    return const Color(0xFFC62828);
+    if (score >= 80) return AppTheme.primaryGreen;
+    if (score >= 60) return AppTheme.ember;
+    if (score >= 40) return AppTheme.blaze;
+    return AppTheme.pulse;
   }
 
   String _getConsistencyLabel(int score) {
@@ -1008,7 +1018,7 @@ class _ConsistencyMetric extends StatelessWidget {
         children: [
           Text(
             label,
-            style: GoogleFonts.ibmPlexSans(
+            style: GoogleFonts.inter(
               fontSize: 11,
               fontWeight: FontWeight.w600,
               letterSpacing: 0.5,
@@ -1019,7 +1029,7 @@ class _ConsistencyMetric extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             value,
-            style: GoogleFonts.jetBrainsMono(
+            style: GoogleFonts.oswald(
               fontSize: 20,
               fontWeight: FontWeight.w700,
               color: color,
@@ -1029,7 +1039,7 @@ class _ConsistencyMetric extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             subtitle,
-            style: GoogleFonts.ibmPlexSans(
+            style: GoogleFonts.inter(
               fontSize: 11,
               fontWeight: FontWeight.w500,
               color: theme.colorScheme.onSurfaceVariant,

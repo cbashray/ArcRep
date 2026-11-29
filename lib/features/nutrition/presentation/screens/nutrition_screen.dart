@@ -40,7 +40,7 @@ class NutritionScreen extends ConsumerWidget {
       body: nutritionAsync.when(
         loading: () => Center(child: CircularProgressIndicator(color: theme.colorScheme.primary)),
         error: (e, _) => Center(
-          child: Text('Error: $e', style: GoogleFonts.ibmPlexSans(color: theme.colorScheme.error)),
+          child: Text('Error: $e', style: GoogleFonts.inter(color: theme.colorScheme.error)),
         ),
         data: (nutrition) {
           return ListView(
@@ -132,7 +132,7 @@ class _DateRow extends StatelessWidget {
           child: Center(
             child: Text(
               isToday ? 'Today' : DateFormat('EEE, MMM d').format(date),
-              style: GoogleFonts.spaceGrotesk(
+              style: GoogleFonts.bebasNeue(
                 fontSize: 18,
                 fontWeight: FontWeight.w500,
                 color: theme.colorScheme.onSurface,
@@ -177,9 +177,16 @@ class _MacroRingsCard extends StatelessWidget {
         : 0.0;
 
     return DataCard(
-      child: Column(
-        children: [
-          Row(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppTheme.space4,
+        vertical: AppTheme.space5,
+      ),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          // Leave generous horizontal breathing room between the 3 rings
+          final ringSize = ((constraints.maxWidth - 56) / 3).clamp(72.0, 92.0);
+          return Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               // Protein Ring
               Expanded(
@@ -189,10 +196,11 @@ class _MacroRingsCard extends StatelessWidget {
                   goal: '${nutrition.goal.proteinG.round()}g',
                   label: 'Protein',
                   color: theme.colorScheme.primary,
-                  size: 110,
-                  strokeWidth: 10,
+                  size: ringSize,
+                  strokeWidth: 8,
                 ),
               ),
+              const SizedBox(width: AppTheme.space3),
               // Carbs Ring
               Expanded(
                 child: _MacroRing(
@@ -201,10 +209,11 @@ class _MacroRingsCard extends StatelessWidget {
                   goal: '${nutrition.goal.carbsG.round()}g',
                   label: 'Carbs',
                   color: theme.colorScheme.secondary,
-                  size: 110,
-                  strokeWidth: 10,
+                  size: ringSize,
+                  strokeWidth: 8,
                 ),
               ),
+              const SizedBox(width: AppTheme.space3),
               // Fat Ring
               Expanded(
                 child: _MacroRing(
@@ -213,13 +222,13 @@ class _MacroRingsCard extends StatelessWidget {
                   goal: '${nutrition.goal.fatG.round()}g',
                   label: 'Fat',
                   color: theme.colorScheme.tertiary,
-                  size: 110,
-                  strokeWidth: 10,
+                  size: ringSize,
+                  strokeWidth: 8,
                 ),
               ),
             ],
-          ),
-        ],
+          );
+        },
       ),
     );
   }
@@ -247,69 +256,76 @@ class _MacroRing extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final innerSize = size - strokeWidth;
 
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(
           width: size,
           height: size,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              SizedBox(
-                width: size,
-                height: size,
-                child: CircularProgressIndicator(
-                  value: 1.0,
-                  strokeWidth: strokeWidth,
-                  backgroundColor: theme.colorScheme.surfaceContainerHighest,
-                  valueColor: AlwaysStoppedAnimation<Color>(color.withValues(alpha: 0.15)),
-                  strokeCap: StrokeCap.round,
-                ),
-              ),
-              SizedBox(
-                width: size,
-                height: size,
-                child: CircularProgressIndicator(
-                  value: progress,
-                  strokeWidth: strokeWidth,
-                  backgroundColor: Colors.transparent,
-                  valueColor: AlwaysStoppedAnimation<Color>(color),
-                  strokeCap: StrokeCap.round,
-                ),
-              ),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    value,
-                    style: GoogleFonts.jetBrainsMono(
-                      fontSize: size * 0.16,
-                      fontWeight: FontWeight.w700,
-                      color: theme.colorScheme.onSurface,
-                    ),
+          child: Padding(
+            padding: EdgeInsets.all(strokeWidth / 2),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                SizedBox(
+                  width: innerSize,
+                  height: innerSize,
+                  child: CircularProgressIndicator(
+                    value: 1.0,
+                    strokeWidth: strokeWidth,
+                    backgroundColor: theme.colorScheme.surfaceContainerHighest,
+                    valueColor: AlwaysStoppedAnimation<Color>(color.withValues(alpha: 0.16)),
+                    strokeCap: StrokeCap.round,
                   ),
-                  Text(
-                    'of $goal',
-                    style: GoogleFonts.ibmPlexSans(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w500,
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
+                ),
+                SizedBox(
+                  width: innerSize,
+                  height: innerSize,
+                  child: CircularProgressIndicator(
+                    value: progress,
+                    strokeWidth: strokeWidth,
+                    backgroundColor: Colors.transparent,
+                    valueColor: AlwaysStoppedAnimation<Color>(color),
+                    strokeCap: StrokeCap.round,
                   ),
-                ],
-              ),
-            ],
+                ),
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      value,
+                      style: GoogleFonts.oswald(
+                        fontSize: (size * 0.20).clamp(15.0, 19.0),
+                        fontWeight: FontWeight.w700,
+                        color: theme.colorScheme.onSurface,
+                        height: 1.05,
+                      ),
+                    ),
+                    const SizedBox(height: 1),
+                    Text(
+                      'of $goal',
+                      style: GoogleFonts.inter(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w500,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: AppTheme.space2),
         Text(
           label,
-          style: GoogleFonts.ibmPlexSans(
-            fontSize: 11,
-            fontWeight: FontWeight.w600,
+          style: GoogleFonts.inter(
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
             letterSpacing: 0.3,
-            color: theme.colorScheme.onSurfaceVariant,
+            color: theme.colorScheme.onSurface,
           ),
         ),
       ],
@@ -340,7 +356,7 @@ class _CalorieProgressCard extends StatelessWidget {
             children: [
               Text(
                 'Calories',
-                style: GoogleFonts.spaceGrotesk(
+                style: GoogleFonts.bebasNeue(
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
                   color: theme.colorScheme.onSurface,
@@ -349,7 +365,7 @@ class _CalorieProgressCard extends StatelessWidget {
               const Spacer(),
               Text(
                 '${nutrition.totalCalories.round()} / ${nutrition.goal.dailyCalories.round()} kcal',
-                style: GoogleFonts.jetBrainsMono(
+                style: GoogleFonts.oswald(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: theme.colorScheme.onSurfaceVariant,
@@ -378,7 +394,7 @@ class _CalorieProgressCard extends StatelessWidget {
                   remaining > 0
                       ? '${remaining.round()} kcal remaining'
                       : '${(-remaining).round()} kcal over goal',
-                  style: GoogleFonts.ibmPlexSans(
+                  style: GoogleFonts.inter(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
                     color: remaining > 0
@@ -395,7 +411,7 @@ class _CalorieProgressCard extends StatelessWidget {
                 ),
                 child: Text(
                   '${(pct * 100).round()}%',
-                  style: GoogleFonts.jetBrainsMono(
+                  style: GoogleFonts.oswald(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: pct >= 1.0 ? theme.colorScheme.error : theme.colorScheme.primary,
@@ -439,7 +455,7 @@ class _AiMealSuggestionsBanner extends StatelessWidget {
               children: [
                 Text(
                   'AI Meal Suggestions',
-                  style: GoogleFonts.spaceGrotesk(
+                  style: GoogleFonts.bebasNeue(
                     color: Colors.white,
                     fontWeight: FontWeight.w500,
                     fontSize: 15,
@@ -448,7 +464,7 @@ class _AiMealSuggestionsBanner extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   'Get customized recipes to hit your remaining macros.',
-                  style: GoogleFonts.ibmPlexSans(
+                  style: GoogleFonts.inter(
                     color: Colors.white.withValues(alpha: 0.85),
                     fontSize: 11,
                   ),
@@ -462,7 +478,7 @@ class _AiMealSuggestionsBanner extends StatelessWidget {
               backgroundColor: Colors.white,
               foregroundColor: Colors.deepOrange,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              textStyle: GoogleFonts.ibmPlexSans(fontSize: 11, fontWeight: FontWeight.w700),
+              textStyle: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.radiusSm)),
             ),
             child: const Text('Suggest'),
@@ -521,7 +537,7 @@ class _MealSectionState extends State<_MealSection> {
                       children: [
                         Text(
                           widget.meal.displayName,
-                          style: GoogleFonts.spaceGrotesk(
+                          style: GoogleFonts.bebasNeue(
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
                             color: theme.colorScheme.onSurface,
@@ -529,7 +545,7 @@ class _MealSectionState extends State<_MealSection> {
                         ),
                         Text(
                           '${widget.entries.length} items',
-                          style: GoogleFonts.ibmPlexSans(
+                          style: GoogleFonts.inter(
                             fontSize: 11,
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
@@ -539,7 +555,7 @@ class _MealSectionState extends State<_MealSection> {
                   ),
                   Text(
                     '${mealCalories.round()} kcal',
-                    style: GoogleFonts.jetBrainsMono(
+                    style: GoogleFonts.oswald(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: theme.colorScheme.primary,
@@ -582,7 +598,7 @@ Widget _buildMealEntries(ThemeData theme, List<FoodEntryEntity> entries, Functio
           child: Center(
             child: Text(
               'No foods logged',
-              style: GoogleFonts.ibmPlexSans(color: theme.colorScheme.onSurfaceVariant),
+              style: GoogleFonts.inter(color: theme.colorScheme.onSurfaceVariant),
             ),
           ),
         ),
@@ -632,7 +648,7 @@ class _FoodEntryTile extends StatelessWidget {
                   children: [
                     Text(
                       entry.foodName,
-                      style: GoogleFonts.ibmPlexSans(
+                      style: GoogleFonts.inter(
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
                       ),
@@ -642,7 +658,7 @@ class _FoodEntryTile extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       '${entry.servingGrams.round()}g · ${entry.proteinG.round()}P / ${entry.carbsG.round()}C / ${entry.fatG.round()}F',
-                      style: GoogleFonts.ibmPlexSans(
+                      style: GoogleFonts.inter(
                         fontSize: 11,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -653,7 +669,7 @@ class _FoodEntryTile extends StatelessWidget {
               const SizedBox(width: AppTheme.space3),
               Text(
                 '${entry.calories.round()}',
-                style: GoogleFonts.jetBrainsMono(
+                style: GoogleFonts.oswald(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
                   color: theme.colorScheme.primary,

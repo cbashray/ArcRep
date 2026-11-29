@@ -3,11 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../../core/theme/app_theme.dart'
-    show AppTheme;
+import '../../../../core/theme/app_theme.dart' show AppTheme;
+import '../../../../features/shared/presentation/widgets/energy_widgets.dart';
 import '../../../../features/shared/presentation/widgets/ui_components_export.dart';
-import '../providers/auth_providers.dart'
-    show authNotifierProvider;
+import '../providers/auth_providers.dart' show authNotifierProvider;
 
 class AuthScreen extends ConsumerStatefulWidget {
   const AuthScreen({super.key});
@@ -101,161 +100,230 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: AppTheme.space4, vertical: AppTheme.space6),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 400),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // Logo / Title
-                  Column(
-                    children: [
-                      Container(
-                        width: 64,
-                        height: 64,
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.primaryContainer,
-                          borderRadius: BorderRadius.circular(AppTheme.radiusMd),
-                        ),
-                        child: Icon(
-                          Icons.fitness_center_rounded,
-                          size: 32,
-                          color: theme.colorScheme.primary,
-                        ),
-                      ),
-                      const SizedBox(height: AppTheme.space4),
-                      Text(
-                        'ArcFit',
-                        style: GoogleFonts.spaceGrotesk(
-                          fontSize: 32,
-                          fontWeight: FontWeight.w500,
-                          color: theme.colorScheme.onSurface,
-                          letterSpacing: -0.5,
-                        ),
-                      ),
-                      const SizedBox(height: AppTheme.space2),
-                      Text(
-                        _isSignUp ? 'Create your account' : 'Welcome back',
-                        style: GoogleFonts.ibmPlexSans(
-                          fontSize: 16,
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: AppTheme.space6),
+    final isDark = theme.brightness == Brightness.dark;
 
-                  // Form
-                  DataCard(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (_isSignUp) ...[
-                          TextFormField(
-                            controller: _nameController,
-                            textCapitalization: TextCapitalization.words,
-                            decoration: InputDecoration(
-                              labelText: 'Full Name',
-                              prefixIcon: Icon(Icons.person_outline_rounded, color: theme.colorScheme.onSurfaceVariant),
-                              errorText: _nameError,
+    return Scaffold(
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: isDark ? AppTheme.arenaGradient : null,
+        ),
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppTheme.space4,
+                vertical: AppTheme.space6,
+              ),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 420),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // Hero Emblem & Brand
+                    EnergyEntrance(
+                      child: Column(
+                        children: [
+                          PulseGlow(
+                            borderRadius: BorderRadius.circular(AppTheme.radiusXl),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(AppTheme.radiusXl),
+                              child: Image.asset(
+                                'assets/images/logo.png',
+                                width: 84,
+                                height: 84,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) => Container(
+                                  width: 84,
+                                  height: 84,
+                                  decoration: BoxDecoration(
+                                    gradient: AppTheme.voltGradient,
+                                    borderRadius: BorderRadius.circular(AppTheme.radiusXl),
+                                  ),
+                                  child: const Icon(
+                                    Icons.bolt_rounded,
+                                    size: 44,
+                                    color: AppTheme.darkBackground,
+                                  ),
+                                ),
+                              ),
                             ),
-                            onChanged: (_) => setState(() => _nameError = null),
                           ),
                           const SizedBox(height: AppTheme.space4),
+                          Text(
+                            'ArcFit',
+                            style: AppTheme.display(
+                              54,
+                              color: theme.colorScheme.onSurface,
+                              letterSpacing: 3.0,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            _isSignUp
+                                ? 'FORGE YOUR LEGACY'
+                                : 'UNLEASH YOUR POTENTIAL',
+                            style: GoogleFonts.inter(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 2.8,
+                              color: isDark ? AppTheme.volt : AppTheme.voltInk,
+                            ),
+                          ),
+                          const SizedBox(height: AppTheme.space2),
+                          Text(
+                            _isSignUp
+                                ? 'Create your athlete profile and start dominating.'
+                                : 'Step back into the arena. Every rep counts.',
+                            textAlign: TextAlign.center,
+                            style: GoogleFonts.inter(
+                              fontSize: 13,
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
                         ],
-                        TextFormField(
-                          controller: _emailController,
-                          keyboardType: TextInputType.emailAddress,
-                          textInputAction: _isSignUp ? TextInputAction.next : TextInputAction.done,
-                          decoration: InputDecoration(
-                            labelText: 'Email',
-                            prefixIcon: Icon(Icons.email_outlined, color: theme.colorScheme.onSurfaceVariant),
-                            errorText: _emailError,
-                          ),
-                          onChanged: (_) => setState(() => _emailError = null),
-                          onFieldSubmitted: (_) => _submit(),
-                        ),
-                        const SizedBox(height: AppTheme.space4),
-                        TextFormField(
-                          controller: _passwordController,
-                          obscureText: _obscurePassword,
-                          textInputAction: TextInputAction.done,
-                          decoration: InputDecoration(
-                            labelText: 'Password',
-                            prefixIcon: Icon(Icons.lock_outline_rounded, color: theme.colorScheme.onSurfaceVariant),
-                            suffixIcon: IconButton(
-                              icon: Icon(
-                                _obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                                color: theme.colorScheme.onSurfaceVariant,
-                              ),
-                              onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
-                            ),
-                            errorText: _passwordError,
-                          ),
-                          onChanged: (_) => setState(() => _passwordError = null),
-                          onFieldSubmitted: (_) => _submit(),
-                        ),
-                        const SizedBox(height: AppTheme.space5),
+                      ),
+                    ),
+                    const SizedBox(height: AppTheme.space6),
 
-                        // Primary Action
-                        FilledButton(
-                          onPressed: _submit,
-                          style: FilledButton.styleFrom(
-                            minimumSize: const Size(double.infinity, 52),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
-                          ),
-                          child: Text(_isSignUp ? 'Create Account' : 'Sign In'),
-                        ),
-                        const SizedBox(height: AppTheme.space3),
-
-                        // Demo Account
-                        OutlinedButton.icon(
-                          onPressed: _tryDemo,
-                          icon: const Icon(Icons.science_outlined, size: 20),
-                          label: const Text('Try Demo Account'),
-                          style: OutlinedButton.styleFrom(
-                            minimumSize: const Size(double.infinity, 52),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
-                            foregroundColor: theme.colorScheme.primary,
-                            side: BorderSide(color: theme.colorScheme.primary.withValues(alpha: 0.5)),
-                          ),
-                        ),
-                        const SizedBox(height: AppTheme.space4),
-
-                        // Toggle Mode
-                        Wrap(
-                          alignment: WrapAlignment.center,
-                          crossAxisAlignment: WrapCrossAlignment.center,
+                    // Form Card
+                    EnergyEntrance(
+                      index: 1,
+                      child: DataCard(
+                        borderColor: isDark
+                            ? AppTheme.volt.withValues(alpha: 0.22)
+                            : theme.colorScheme.outlineVariant,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            Text(
-                              _isSignUp ? 'Already have an account? ' : 'New to ArcFit? ',
-                              style: GoogleFonts.ibmPlexSans(color: theme.colorScheme.onSurfaceVariant),
+                            if (_isSignUp) ...[
+                              TextFormField(
+                                controller: _nameController,
+                                textCapitalization: TextCapitalization.words,
+                                decoration: InputDecoration(
+                                  labelText: 'Full Name',
+                                  prefixIcon: Icon(
+                                    Icons.person_outline_rounded,
+                                    color: theme.colorScheme.onSurfaceVariant,
+                                  ),
+                                  errorText: _nameError,
+                                ),
+                                onChanged: (_) => setState(() => _nameError = null),
+                              ),
+                              const SizedBox(height: AppTheme.space4),
+                            ],
+                            TextFormField(
+                              controller: _emailController,
+                              keyboardType: TextInputType.emailAddress,
+                              textInputAction: _isSignUp
+                                  ? TextInputAction.next
+                                  : TextInputAction.done,
+                              decoration: InputDecoration(
+                                labelText: 'Email',
+                                prefixIcon: Icon(
+                                  Icons.email_outlined,
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                                errorText: _emailError,
+                              ),
+                              onChanged: (_) => setState(() => _emailError = null),
+                              onFieldSubmitted: (_) => _submit(),
                             ),
-                            TextButton(
-                              onPressed: _toggleMode,
-                              child: Text(_isSignUp ? 'Sign In' : 'Create Account'),
+                            const SizedBox(height: AppTheme.space4),
+                            TextFormField(
+                              controller: _passwordController,
+                              obscureText: _obscurePassword,
+                              textInputAction: TextInputAction.done,
+                              decoration: InputDecoration(
+                                labelText: 'Password',
+                                prefixIcon: Icon(
+                                  Icons.lock_outline_rounded,
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                                suffixIcon: IconButton(
+                                  icon: Icon(
+                                    _obscurePassword
+                                        ? Icons.visibility_outlined
+                                        : Icons.visibility_off_outlined,
+                                    color: theme.colorScheme.onSurfaceVariant,
+                                  ),
+                                  onPressed: () => setState(
+                                    () => _obscurePassword = !_obscurePassword,
+                                  ),
+                                ),
+                                errorText: _passwordError,
+                              ),
+                              onChanged: (_) => setState(() => _passwordError = null),
+                              onFieldSubmitted: (_) => _submit(),
+                            ),
+                            const SizedBox(height: AppTheme.space5),
+
+                            // Primary Action
+                            VoltButton(
+                              label: _isSignUp ? 'Create Account' : 'Sign In',
+                              icon: Icons.flash_on_rounded,
+                              pulse: true,
+                              onPressed: _submit,
+                            ),
+                            const SizedBox(height: AppTheme.space3),
+
+                            // Demo Account
+                            OutlinedButton.icon(
+                              onPressed: _tryDemo,
+                              icon: const Icon(Icons.bolt_rounded, size: 20),
+                              label: const Text('Try Demo Account'),
+                              style: OutlinedButton.styleFrom(
+                                minimumSize: const Size(double.infinity, 52),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+                                ),
+                                foregroundColor: isDark ? AppTheme.volt : AppTheme.onBackground,
+                                side: BorderSide(
+                                  color: (isDark ? AppTheme.volt : AppTheme.onBackground)
+                                      .withValues(alpha: 0.5),
+                                  width: 1.5,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: AppTheme.space4),
+
+                            // Toggle Mode
+                            Wrap(
+                              alignment: WrapAlignment.center,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                Text(
+                                  _isSignUp
+                                      ? 'Already have an account? '
+                                      : 'New to ArcFit? ',
+                                  style: GoogleFonts.inter(
+                                    color: theme.colorScheme.onSurfaceVariant,
+                                  ),
+                                ),
+                                TextButton(
+                                  onPressed: _toggleMode,
+                                  child: Text(_isSignUp ? 'Sign In' : 'Create Account'),
+                                ),
+                              ],
                             ),
                           ],
                         ),
-                      ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: AppTheme.space6),
+                    const SizedBox(height: AppTheme.space6),
 
-                  // Footer
-                  Text(
-                    'By continuing, you agree to our Terms of Service and Privacy Policy.',
-                    textAlign: TextAlign.center,
-                    style: GoogleFonts.ibmPlexSans(
-                      fontSize: 12,
-                      color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
+                    // Footer
+                    Text(
+                      'NO EXCUSES · JUST RESULTS',
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.inter(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 2.0,
+                        color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
