@@ -1,4 +1,4 @@
-/// Exercise Entity for ArcFit
+/// Exercise Entity for ArcRep
 class ExerciseEntity {
   final String id;
   final String name;

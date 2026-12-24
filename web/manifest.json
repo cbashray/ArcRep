@@ -1,11 +1,11 @@
 {
-    "name": "ArcFit",
-    "short_name": "ArcFit",
+    "name": "ArcRep",
+    "short_name": "ArcRep",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0D0F12",
     "theme_color": "#0D0F12",
-    "description": "ArcFit - Precision lifting & AI fitness partner.",
+    "description": "ArcRep - Precision lifting & AI fitness partner.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

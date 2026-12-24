@@ -1,4 +1,4 @@
-/// Workout Plan Entity for ArcFit AI Adaptive Workouts
+/// Workout Plan Entity for ArcRep AI Adaptive Workouts
 class WorkoutPlanEntity {
   final String id;
   final String userId;

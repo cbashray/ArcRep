@@ -43,15 +43,15 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
       }
 
       final fileName =
-          'arcfit_workouts_${DateFormat('yyyyMMdd').format(DateTime.now())}.csv';
+          'arcrep_workouts_${DateFormat('yyyyMMdd').format(DateTime.now())}.csv';
       final csvBytes = Uint8List.fromList(utf8.encode(buf.toString()));
 
       await saveAndShareFile(
         bytes: csvBytes,
         fileName: fileName,
         mimeType: 'text/csv',
-        shareText: 'My ArcFit workout history',
-        shareSubject: 'ArcFit Workout History',
+        shareText: 'My ArcRep workout history',
+        shareSubject: 'ArcRep Workout History',
       );
 
       _showSnack('Workouts exported successfully as CSV! 📊');

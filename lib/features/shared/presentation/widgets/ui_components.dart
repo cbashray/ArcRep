@@ -23,7 +23,7 @@ export 'ui_components.dart' show
   HoverElevationCard;
 
 /// //
-/// ArcFit UI Components - Data-Dense & Functional Design System
+/// ArcRep UI Components - Data-Dense & Functional Design System
 /// //
 
 // //

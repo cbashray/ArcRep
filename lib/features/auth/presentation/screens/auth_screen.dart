@@ -150,7 +150,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                           ),
                           const SizedBox(height: AppTheme.space4),
                           Text(
-                            'ArcFit',
+                            'ArcRep',
                             style: AppTheme.display(
                               54,
                               color: theme.colorScheme.onSurface,
@@ -294,7 +294,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                                 Text(
                                   _isSignUp
                                       ? 'Already have an account? '
-                                      : 'New to ArcFit? ',
+                                      : 'New to ArcRep? ',
                                   style: GoogleFonts.inter(
                                     color: theme.colorScheme.onSurfaceVariant,
                                   ),

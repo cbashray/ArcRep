@@ -1,5 +1,5 @@
-import 'package:arcfit/features/workouts/presentation/providers/workout_providers.dart';
-import 'package:arcfit/features/workouts/presentation/screens/workout_logging_screen.dart';
+import 'package:arcrep/features/workouts/presentation/providers/workout_providers.dart';
+import 'package:arcrep/features/workouts/presentation/screens/workout_logging_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -171,7 +171,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 _SettingsTile(
                   icon: Icons.bug_report_outlined,
                   title: 'Report a Bug',
-                  subtitle: 'Help us improve ArcFit',
+                  subtitle: 'Help us improve ArcRep',
                   onTap: () {},
                 ),
               ],
@@ -246,7 +246,7 @@ class _ProfileCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final user = ref.watch(authNotifierProvider).valueOrNull?.user;
     final userName = user?.name.isNotEmpty == true ? user!.name : 'Alex Rivera';
-    final userEmail = user?.email.isNotEmpty == true ? user!.email : 'alex@arcfit.app';
+    final userEmail = user?.email.isNotEmpty == true ? user!.email : 'alex@arcrep.app';
     final userAge = user?.age ?? 26;
     final userHeight = user?.height?.round() ?? 178;
     final userWeight = user?.weight?.round() ?? 75;

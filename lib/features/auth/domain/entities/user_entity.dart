@@ -1,4 +1,4 @@
-/// User Entity for ArcFit
+/// User Entity for ArcRep
 class UserEntity {
   final String id;
   final String email;

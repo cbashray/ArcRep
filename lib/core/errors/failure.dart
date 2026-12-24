@@ -1,4 +1,4 @@
-// Failure models for ArcFit
+// Failure models for ArcRep
 
 abstract class Failure {
   final String message;

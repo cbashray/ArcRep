@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// ArcFit Design System — "VOLT BEAST"
+/// ArcRep Design System — "VOLT BEAST"
 ///
 /// Near-black canvas, electric volt-lime as the primary energy color and a
 /// hot blaze-orange accent. Headlines are condensed ALL-CAPS (Bebas Neue),
@@ -13,7 +13,7 @@ class AppTheme {
   // CORE ENERGY PALETTE
   // ══════════════════════════════════════════════════════════════════════════
 
-  /// Electric volt — the signature ArcFit color on dark surfaces.
+  /// Electric volt — the signature ArcRep color on dark surfaces.
   static const Color volt = Color(0xFFC6FF00);
   static const Color voltDeep = Color(0xFF9BD100);
   /// High-contrast athletic green — crisp on white AND dark surfaces.

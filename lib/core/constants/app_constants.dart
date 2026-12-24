@@ -1,7 +1,7 @@
-/// App Constants for ArcFit
+/// App Constants for ArcRep
 class AppConstants {
   // App info
-  static const String appName = 'ArcFit';
+  static const String appName = 'ArcRep';
   static const String appVersion = '1.0.0';
 
   // Feature flags

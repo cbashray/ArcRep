@@ -1,98 +1,98 @@
 <div align="center">
 
-<img src="assets/images/logo.png" width="120" height="120" alt="ArcFit Logo" style="border-radius: 28px; box-shadow: 0 8px 24px rgba(88, 166, 255, 0.25);" />
+<img src="assets/images/logo.png" width="120" height="120" alt="ArcRep Logo" />
 
-# ArcFit
+# ArcRep
 
 ### Precision Lifting & AI-Powered Fitness Platform
 
 [![Flutter](https://img.shields.io/badge/Flutter-3.24+-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.4+-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
 [![Riverpod](https://img.shields.io/badge/Riverpod-2.6-00A859?style=for-the-badge)](https://riverpod.dev)
-[![Material 3](https://img.shields.io/badge/Material_3-Data--Dense-757575?style=for-the-badge&logo=materialdesign&logoColor=white)](https://m3.material.io)
-[![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
+[![Supabase](https://img.shields.io/badge/Supabase-2.17-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
+[![License](https://img.shields.io/badge/License-All_Rights_Reserved-red?style=for-the-badge)](LICENSE)
 
-**ArcFit** is an offline-first, data-dense gym and athletic performance platform built with Flutter.  
-Designed for lifters and athletes who want precision tracking: log workouts with live timers and auto-calculating 1RMs, analyze volume trends, track macros and hydration, compete on community leaderboards, generate adaptive workout routines, and receive automated post-workout reviews from an AI coach.
+**ArcRep** is an offline-first, data-dense gym and athletic performance app built with Flutter.  
+Designed for lifters and athletes who want precision tracking: log workouts with live timers and auto-calculating 1RMs, watch bundled exercise demo videos, analyze volume trends, track macros, hydration, and daily habits, compete on leaderboards, generate adaptive routines, and get post-workout reviews from an AI coach.
 
-[Key Features](#-features) · [Navigation](#-navigation-tabs) · [Exercise Library](#-exercise-library) · [Getting Started](#-getting-started) · [Architecture](#-architecture) · [Roadmap](#-roadmap)
+[Features](#-features) · [Navigation](#-navigation-tabs) · [Exercise Library](#-exercise-library) · [Getting Started](#-getting-started) · [Architecture](#-architecture) · [Build & Release](#-build--release) · [Roadmap](#-roadmap)
 
 </div>
 
 ---
 
-## 📱 Navigation Tabs
+## Navigation Tabs
 
-ArcFit features a persistent bottom navigation shell powered by `StatefulShellRoute` that preserves state seamlessly across your training sessions:
+ArcRep uses a persistent bottom navigation shell powered by `StatefulShellRoute` so state is preserved seamlessly across your training session:
 
 | Tab | Focus Area | Highlights |
 |---|---|---|
-| **🏠 Dashboard** | Command Center | Active streaks, weekly volume, PR alerts, quick-start workouts & feature shortcuts |
-| **🏋️ Workouts** | Routines & Logger | Push/Pull/Legs/Full-Body routines, custom template creator, live set logger & rest timer |
-| **🥗 Nutrition** | Diet & Hydration | Macro tracker (calories, protein, carbs, fat), animated Water Tracker & AI meal ideas |
-| **📊 Progress** | Analytics & Records | Interactive `fl_chart` volume trends, body metrics, PR vault & PDF summary reports |
-| **🤖 AI Coach** | Smart Guidance | Conversational coach for workout adjustments, biomechanics & recovery guidance |
+| **Dashboard** | Command Center | Active streaks, weekly volume, PR alerts, quick-start workouts & shortcuts |
+| **Workouts** | Routines & Logger | Push/Pull/Legs/Full-Body routines, custom templates, live set logger, custom duration & rest timer |
+| **Nutrition** | Diet & Hydration | Macro tracker (calories, protein, carbs, fat), Water Tracker & meal suggestions |
+| **Progress** | Analytics & Records | Interactive `fl_chart` volume trends, body metrics, PR vault & PDF summary reports |
+| **AI Coach** | Smart Guidance | Conversational coach for workout adjustments, substitutions & recovery guidance |
 
 ---
 
-## ✨ Features
+## Features
 
 <table>
 <tr>
 <td width="50%">
 
-### 🏋️ Workout Logging & Precision Sets
-- **Live Active Workout Logger** with real-time session stopwatch and rest timer
-- Auto-calculated **Estimated 1RM** using Epley formula with real-time PR detection
+### Workout Logging & Precision Sets
+- **Live Active Workout Logger** with session stopwatch, custom duration logging, and rest timer
+- Auto-calculated **Estimated 1RM** using the Epley formula with real-time PR detection
 - Pre-built **Workout Templates** (Push, Pull, Legs, Upper, Lower, Full Body)
-- Create, customize, and launch custom workout templates with one tap
-- Complete workout history with per-set weight, reps, and RPE tracking
+- Create, customize, and launch custom workout templates in one tap
+- Full workout history with per-set weight, reps, and RPE tracking
 
 </td>
 <td width="50%">
 
-### 🧠 AI Workout Review & Substitution
-- **Post-Workout Review** — Automated AI scoring out of 10, volume overload check, muscle balance, and recovery estimates
-- **Exercise Substitution AI** — Biomechanical alternatives tailored to available equipment (Barbell, Dumbbell, Cable, Machine, Bodyweight)
-- **Adaptive Routine Generator** — Smart routines tailored to target split, fitness level, and equipment
+### AI Workout Review & Substitution
+- **Post-Workout Review** — Automated scoring out of 10, volume overload checks, muscle balance, and recovery estimates
+- **Exercise Substitution** — Alternatives matched to available equipment (Barbell, Dumbbell, Cable, Machine, Bodyweight)
+- **Adaptive Routine Generator** — Routines tailored to target split, experience level, and equipment
 
 </td>
 </tr>
 <tr>
 <td>
 
-### 💧 Water & Nutrition Tracker
-- **Water Intake Tracker** — Quick-add logging (`+250ml`, `+500ml`, custom), visual progress rings, and daily target tracking
-- **Macro Dashboard** — Daily calorie and macronutrient breakdown (protein, carbs, fats)
-- **AI Meal Suggestions** — Instant high-protein recipes calculated to meet remaining daily macros
+### Nutrition, Hydration & Habits
+- **Water Intake Tracker** — Quick-add logging (`+250ml`, `+500ml`, custom), progress rings, and daily goals
+- **Macro Dashboard** — Daily calorie, protein, carb, and fat tracking
+- **Habit Tracker** — Track daily consistency habits alongside your training
 
 </td>
 <td>
 
-### 🏆 Gamification & Leaderboard
-- **Community Leaderboard** — 🥇 Gold, 🥈 Silver, 🥉 Bronze podium ranking by XP, tonnage, and consistency streaks
-- **Weekly Quests** — Consistency Crusher, Hydro Champion, Tonnage Titan with claimable XP rewards
-- **Achievement Badges** — Visual milestones for workouts completed, total tonnage lifted, and streaks
+### Gamification & Leaderboard
+- **Community Leaderboard** — Gold, Silver, and Bronze podium rankings by XP, tonnage, and streaks
+- **Weekly Quests** — Claimable XP challenges for consistency, hydration, and volume
+- **Achievement Badges** — Milestones for workouts completed, total tonnage, and streaks
 
 </td>
 </tr>
 <tr>
 <td>
 
-### 📊 Progress Analytics & PDF Reports
-- **Interactive Volume Graphs** powered by `fl_chart` with day/week intervals
+### Progress Analytics & PDF Reports
+- **Interactive Volume Charts** powered by `fl_chart`
 - **Summary Reports** — Weekly and monthly performance summaries with PDF export and system share sheet
-- **Body Metrics Tracker** — Log weight, body fat %, and circumferences over time
-- **Personal Record Vault** — Track all-time bests across every major compound lift
+- **Body Metrics Tracker** — Log weight, body fat %, and measurements over time
+- **Personal Record Vault** — Track all-time bests across compound and accessory lifts
 
 </td>
 <td>
 
-### ⚙️ Settings & System Customization
-- **Theme Engine** — High-contrast Light Mode and GitHub/OLED-inspired Dark Mode (`#0D1117`)
-- **Daily Workout Reminders** — Native scheduled local notifications
-- **Inactivity Nudges** — Smart motivational nudges when training lapses
-- **Offline Data Portability** — Complete JSON/CSV data export and privacy-first local storage
+### Volt Beast Theme & System Settings
+- **Volt Beast Design System** — Near-black dark canvas paired with electric volt (`#C6FF00`) and blaze orange (`#FF5A1F`) accents, plus a high-contrast light mode
+- **Typography** — Bebas Neue, Oswald, and Inter via `google_fonts`
+- **Daily Workout Reminders** — Scheduled local notifications and rest timer alerts
+- **Data Portability** — Local JSON/CSV export and privacy-first `shared_preferences` storage
 
 </td>
 </tr>
@@ -100,123 +100,176 @@ ArcFit features a persistent bottom navigation shell powered by `StatefulShellRo
 
 ---
 
-## 📚 Exercise Library
+## Exercise Library
 
-ArcFit includes a curated library of **120 exercises** across all primary muscle groups (20 targeted movements per category), each with execution cues, muscle activation tags, and equipment requirements:
+ArcRep ships with **401 seeded exercises** and **329 bundled MP4 demonstration videos** across **9 categories**:
 
-- **Chest (20)**: Flat/Incline/Decline Barbell Bench Press, Dumbbell Presses, Machine & Smith Presses, Cable Crossovers, Flyes, Dips, Push-Ups & Landmine Press.
-- **Lats & Back (20)**: Pull-Ups, Chin-Ups, Lat Pulldowns, Bent-Over Rows, Pendlay Row, Single-Arm Dumbbell Rows, T-Bar Rows, Cable Rows & Pullovers.
-- **Biceps (20)**: Barbell & EZ-Bar Curls, Dumbbell Curls, Incline Curls, Preacher Curls, Hammer Curls, Cable Curls, Bayesian Curls & 21s.
-- **Triceps (20)**: Close-Grip Bench Press, Skull Crushers, JM Press, Overhead Extensions, Cable Pushdowns (Rope, Straight-Bar, V-Bar), Dips & Diamond Push-Ups.
-- **Shoulders (20)**: Overhead Press, Dumbbell Shoulder Press, Arnold Press, Lateral Raises (Dumbbell, Cable, Machine), Face Pulls, Rear Delt Flyes & Upright Rows.
-- **Legs (20)**: Barbell Back Squat, Front Squat, Goblet Squat, Hack Squat, Leg Press, Bulgarian Split Squat, Romanian & Conventional Deadlifts, Leg Curls & Calf Raises.
+| Category | Demo Videos |
+|---|---:|
+| **Back** | 71 |
+| **Legs** | 67 |
+| **Shoulders** | 42 |
+| **Core** | 41 |
+| **Chest** | 32 |
+| **Triceps** | 28 |
+| **Biceps** | 21 |
+| **Cardio** | 19 |
+| **Forearms** | 8 |
+| **Total** | **329** |
+
+Videos play inline on exercise detail screens via `video_player` with full offline availability.
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
 | Tool | Minimum Version |
-|------|-----------------|
-| Flutter SDK | `≥ 3.24.0` |
-| Dart SDK | `≥ 3.4.0` |
+|---|---|
+| Flutter SDK | `>= 3.24.0` |
+| Dart SDK | `>= 3.4.0` |
 
 ### Installation
 
 ```bash
 # Clone the repository
-git clone https://github.com/cbashray/ArcFit.git
-cd ArcFit
+git clone https://github.com/cbashray/ArcRep.git
+cd ArcRep
 
 # Install dependencies
 flutter pub get
 
-# Launch on connected device, emulator, or web
+# Run on a connected device, emulator, or web
 flutter run
 ```
 
-> **Offline-Ready:** ArcFit runs 100% offline out of the box with seeded demo data and persistent local storage via `shared_preferences`.
+> **Offline-Ready:** ArcRep works offline out of the box with seeded demo data and persistent local storage via `shared_preferences`.
 
 ### Demo Account
 
-Tap **"Try Demo Account"** on the sign-in screen to instantly explore the app with pre-configured workout history, personal records, and active habits under `demo@arcfit.app`.
+Tap **"Try Demo Account"** on the sign-in screen to explore pre-populated workout history, personal records, and active habits under `demo@arcrep.app`.
+
+### Testing & Analysis
+
+```bash
+flutter analyze
+flutter test
+```
+
+Test suites live under `test/`: `app_smoke_test.dart`, `badges_and_ui_test.dart`, `exercise_library_test.dart`, `profile_edit_test.dart`, and `workout_logging_test.dart`.
 
 ---
 
-## 🏗 Architecture
+## Build & Release
 
-ArcFit follows a **Feature-First Clean Architecture** with Flutter Riverpod for reactive state management and GoRouter for declarative tab navigation:
+### Android APK
 
+```bash
+# Universal release APK
+flutter build apk --release
+
+# Smaller per-ABI APKs (optional)
+flutter build apk --release --split-per-abi
 ```
+
+Output is written to `build/app/outputs/flutter-apk/app-release.apk`.
+
+### Release Signing
+
+`android/app/build.gradle.kts` reads signing credentials from `android/key.properties` when present (and falls back to debug signing otherwise):
+
+```properties
+storePassword=YOUR_STORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=YOUR_KEY_ALIAS
+storeFile=path/to/upload-keystore.jks
+```
+
+> Keep `android/key.properties` and your `.jks`/`.keystore` file out of version control. A release-signed APK is required for store distribution (e.g., Google Play, Uptodown).
+
+---
+
+## Architecture
+
+ArcRep follows a **Feature-First Clean Architecture** with Riverpod for state management and GoRouter for declarative navigation:
+
+```text
 lib/
-├── main.dart                          # Application entrypoint & ProviderScope initialization
+├── main.dart                          # Entrypoint & ProviderScope initialization
 ├── core/
-│   ├── config/                        # App & backend configurations
-│   ├── constants/                     # Design tokens, keys & defaults
-│   ├── providers/                     # Global repository & service providers
-│   ├── routers/                       # Declarative GoRouter & StatefulShellRoute
-│   ├── services/                      # NotificationService (local alarms & nudges)
-│   ├── theme/                         # Light & Dark ArcFit design system
-│   └── utils/                         # Date, string, and math calculation utilities
+│   ├── config/                        # SupabaseConfig & environment overrides
+│   ├── constants/                     # AppConstants & defaults
+│   ├── errors/                        # Failure types
+│   ├── providers/                     # Global repository & theme providers
+│   ├── routers/                       # GoRouter & StatefulShellRoute
+│   ├── services/                      # NotificationService (local reminders & timers)
+│   ├── theme/                         # Volt Beast light & dark themes
+│   └── utils/                         # String and calculation utilities
 └── features/
-    ├── auth/                          # Local auth repository & profile management
-    ├── dashboard/                     # Command center dashboard & quick metric cards
-    ├── workouts/                      # Active logger, template engine, PR detector & review
-    ├── exercise_library/              # 120-exercise catalog, seed data & search
-    ├── nutrition/                     # Food logging, water tracking & AI meal generator
-    ├── progress/                      # fl_chart analytics, body metrics & PDF exporter
-    ├── shared/                        # Data-dense design components, gamification & leaderboards
-    ├── settings/                      # Preferences, theme toggling & data export
+    ├── auth/                          # Auth repository, user entity & sign-in UI
+    ├── dashboard/                     # Command center dashboard & quick actions
+    ├── workouts/                      # Active logger, templates, history & PR detector
+    ├── exercise_library/              # 401-exercise catalog, seed data & video player
+    ├── habits/                        # Daily habit tracking
+    ├── nutrition/                     # Macro & water tracking
+    ├── progress/                      # fl_chart analytics, body metrics & PDF reports
+    ├── settings/                      # Theme, reminders & CSV/JSON export
+    ├── shared/                        # Reusable UI components & gamification
     └── ai/
-        ├── adaptive_workout/          # Adaptive workout generator
+        ├── adaptive_workout/          # Adaptive workout plan generator
         └── fitness_coach/             # Conversational AI coach
 ```
 
-Each feature maintains strict separation of concerns across three layers:
-- **`domain/`**: Pure Dart entities, value objects, and repository contracts.
-- **`data/`**: Concrete repository implementations (JSON local persistence, seed loaders).
-- **`presentation/`**: Riverpod `Notifier` / `AsyncNotifier` providers and reactive UI screens.
+Each feature separates concerns into:
+- **`domain/`**: Pure Dart entities and repository interfaces.
+- **`data/`**: Concrete repository implementations (local persistence and seed loaders).
+- **`presentation/`**: Riverpod providers and UI screens/widgets.
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
-| Layer | Technology |
+| Layer | Package / Technology |
 |---|---|
-| **Framework** | Flutter 3.24+ (Dart 3.4+) |
-| **State Management** | Flutter Riverpod 2.6 (`AsyncNotifier`, `NotifierProvider`) |
-| **Navigation** | `go_router` (`StatefulShellRoute.indexedStack`) |
-| **Visual Charts** | `fl_chart` for volume, tonnage, and metric tracking |
-| **Local Persistence** | `shared_preferences` (offline-first JSON store) |
-| **Reports & Export** | `pdf` + `share_plus` + `path_provider` |
-| **Notifications** | `flutter_local_notifications` (scheduled reminders & timers) |
-| **AI Integration** | `google_generative_ai` (Gemini API for coaching & reviews) |
-| **Testing** | `flutter_test` unit and widget test suite |
+| **Framework** | Flutter (`sdk >= 3.4.0 < 4.0.0`) |
+| **State Management** | `flutter_riverpod` (`^2.6.1`) |
+| **Navigation** | `go_router` (`^14.6.2`) |
+| **Backend** | `supabase_flutter` (`^2.17.2`) |
+| **Local Storage** | `shared_preferences` (`^2.3.4`) |
+| **Charts** | `fl_chart` (`^0.70.0`) |
+| **Video Playback** | `video_player` (`^2.9.2`) |
+| **Typography** | `google_fonts` (`^6.2.1`) |
+| **Reports & Sharing** | `pdf` (`^3.11.1`), `share_plus` (`^10.0.0`), `path_provider` (`^2.1.4`) |
+| **Notifications** | `flutter_local_notifications` (`^18.0.1`) |
+| **Utilities** | `intl` (`^0.20.2`), `equatable` (`^2.0.7`), `uuid` (`^4.5.1`) |
+| **Testing & Linting** | `flutter_test`, `flutter_lints` (`^5.0.0`) |
 
 ---
 
-## 🗺 Roadmap
+## Roadmap
 
-- [x] **Zero-dependency offline operation** with seeded initial data
-- [x] **120-movement exercise library** across 6 muscle categories
-- [x] **Active workout logger** with auto-rest timer, 1RM tracking, and PR celebration
-- [x] **Interactive Volume & Progress Charts** with `fl_chart`
-- [x] **Gamification System** with XP, weekly challenges, and achievement badges
-- [x] **AI Coach & Post-Workout Analysis**
-- [x] **PDF Summary Report Generation** and CSV data export
-- [ ] **Multi-device Cloud Sync** (Supabase / Firebase backend)
-- [ ] **Wearable Health Sync** (Apple HealthKit & Google Health Connect)
-- [ ] **Camera Pose Estimation** for real-time lifting form feedback
+- [x] **Offline-first operation** with seeded data and local persistence
+- [x] **401-exercise library** with **329 bundled MP4 demo videos** across 9 categories
+- [x] **Active workout logger** with custom duration, rest timer, 1RM calculation, and PR detection
+- [x] **Interactive volume & progress charts** with `fl_chart`
+- [x] **Gamification system** with XP, weekly quests, leaderboard, and badges
+- [x] **AI coach, adaptive routines & post-workout analysis**
+- [x] **PDF summary reports** and local data export
+- [x] **Volt Beast UI overhaul** and updated `ArcRep` brand identity
+- [ ] **Full multi-device cloud sync** via Supabase
+- [ ] **Wearable health sync** (Apple HealthKit & Google Health Connect)
+- [ ] **Camera pose estimation** for real-time form feedback
 
 ---
 
-## 📄 License
+## License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+Copyright © 2026 cbashray. **All Rights Reserved.**  
+See [LICENSE](LICENSE) for full terms. No permission is granted to copy, reproduce, modify, distribute, or use any part of this project without prior written permission.
 
 <div align="center">
 
-Made with ⚡ by [@cbashray](https://github.com/cbashray)
+Built by [@cbashray](https://github.com/cbashray)
 
 </div>

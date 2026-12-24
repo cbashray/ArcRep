@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_theme.dart';
+import '../../data/exercise_video_assets.dart';
 import '../../domain/entities/exercise_entity.dart';
+import '../widgets/exercise_video_player.dart';
 import 'exercise_browse_screen.dart';
 
 class ExerciseDetailScreen extends StatelessWidget {
@@ -101,6 +103,16 @@ class ExerciseDetailScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
+
+            // Exercise demonstration video
+            const _SectionTitle('Demonstration'),
+            const SizedBox(height: 10),
+            ExerciseVideoPlayer(
+              assetPath: ExerciseVideoAssets.assetFor(exercise.id) ??
+                  (exercise.videoUrl.isNotEmpty ? exercise.videoUrl : null),
+              exerciseName: exercise.name,
+            ),
+            const SizedBox(height: 24),
 
             // Default parameters
             const _SectionTitle('Default Parameters'),

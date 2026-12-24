@@ -1,4 +1,4 @@
-// Workout Repository Interface for ArcFit
+// Workout Repository Interface for ArcRep
 import '../entities/workout_entity.dart';
 
 abstract class WorkoutRepository {

@@ -5,7 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../../core/theme/app_theme.dart'
     show AppTheme;
-import 'package:arcfit/features/shared/presentation/widgets/ui_components.dart';
+import 'package:arcrep/features/shared/presentation/widgets/ui_components.dart';
 
 class FitnessCoachScreen extends ConsumerStatefulWidget {
   const FitnessCoachScreen({super.key});
@@ -19,7 +19,7 @@ class _FitnessCoachScreenState extends ConsumerState<FitnessCoachScreen> {
   final _scrollController = ScrollController();
   final List<_ChatMessage> _messages = [
     _ChatMessage(
-      text: "Hey! 👋 I'm your ArcFit AI Coach. I can help you with workout tips, nutrition advice, recovery strategies, and more. What's on your mind today?",
+      text: "Hey! 👋 I'm your ArcRep AI Coach. I can help you with workout tips, nutrition advice, recovery strategies, and more. What's on your mind today?",
       isUser: false,
       timestamp: DateTime.now().subtract(const Duration(minutes: 2)),
     ),
@@ -73,7 +73,7 @@ class _FitnessCoachScreenState extends ConsumerState<FitnessCoachScreen> {
     }
 
     if (lower.contains('progress') || lower.contains('pr') || lower.contains('strength') || lower.contains('plateau')) {
-      return "To break plateaus, apply **progressive overload** systematically:\n\n1. **Add weight**: +2.5kg upper / +5kg lower when you hit top of rep range\n2. **Add reps**: Push 1-2 more reps before adding weight\n3. **Add sets**: 4th set when 3×10 feels easy\n4. **Tempo**: Slow eccentric (3s down) increases time under tension\n5. **Rest periods**: 2-3min for compounds, 60-90s for accessories\n\nTrack everything in ArcFit. If stuck 3+ weeks on a lift, deload 15% and rebuild. Consistency > intensity.";
+      return "To break plateaus, apply **progressive overload** systematically:\n\n1. **Add weight**: +2.5kg upper / +5kg lower when you hit top of rep range\n2. **Add reps**: Push 1-2 more reps before adding weight\n3. **Add sets**: 4th set when 3×10 feels easy\n4. **Tempo**: Slow eccentric (3s down) increases time under tension\n5. **Rest periods**: 2-3min for compounds, 60-90s for accessories\n\nTrack everything in ArcRep. If stuck 3+ weeks on a lift, deload 15% and rebuild. Consistency > intensity.";
     }
 
     return "That's a great question! As your AI coach, I can help with:\n\n🏋️ **Workouts** - Programming, exercise selection, periodization\n🥗 **Nutrition** - Macros, meal timing, supplementation\n😴 **Recovery** - Sleep, deloads, mobility, injury prevention\n📈 **Progress** - Breaking plateaus, PR tracking, volume management\n\nTry asking me something specific like:\n• \"Generate a 4-day upper/lower split\"\n• \"What should I eat for 2000 kcal cutting?\"\n• \"How to fix my bench press plateau?\"\n• \"Best recovery strategies for leg day\"";

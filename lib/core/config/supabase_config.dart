@@ -1,4 +1,4 @@
-/// Supabase Configuration for ArcFit
+/// Supabase Configuration for ArcRep
 class SupabaseConfig {
   /// Project URL and Publishable / Anon Key from Supabase Dashboard > Settings > API.
   static const String url = String.fromEnvironment(

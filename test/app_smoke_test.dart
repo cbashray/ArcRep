@@ -1,9 +1,9 @@
 import 'dart:convert';
-import 'package:arcfit/core/providers/app_providers.dart';
-import 'package:arcfit/features/auth/data/repos/local_auth_repository.dart';
-import 'package:arcfit/features/progress/presentation/screens/progress_screen.dart';
-import 'package:arcfit/features/workouts/data/repos/local_workout_repository.dart';
-import 'package:arcfit/main.dart';
+import 'package:arcrep/core/providers/app_providers.dart';
+import 'package:arcrep/features/auth/data/repos/local_auth_repository.dart';
+import 'package:arcrep/features/progress/presentation/screens/progress_screen.dart';
+import 'package:arcrep/features/workouts/data/repos/local_workout_repository.dart';
+import 'package:arcrep/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -26,7 +26,7 @@ Future<void> pumpApp(WidgetTester tester) async {
         authRepositoryProvider.overrideWithValue(LocalAuthRepository(prefs)),
         workoutRepositoryProvider.overrideWithValue(LocalWorkoutRepository(prefs)),
       ],
-      child: const ArcFitApp(),
+      child: const ArcRepApp(),
     ),
   );
   await tester.pumpAndSettle();
@@ -37,7 +37,7 @@ void main() {
     await pumpApp(tester);
 
     // Auth screen is visible
-    expect(find.text('ArcFit'), findsOneWidget);
+    expect(find.text('ArcRep'), findsOneWidget);
     expect(find.text('Try Demo Account'), findsOneWidget);
 
     // Sign in with the demo account
@@ -130,7 +130,7 @@ void main() {
       (tester) async {
     final now = DateTime.now();
     SharedPreferences.setMockInitialValues({
-      'arcfit_workouts': jsonEncode([
+      'arcrep_workouts': jsonEncode([
         {
           'id': 'w_1',
           'user_id': 'user_1',
@@ -184,17 +184,17 @@ void main() {
   testWidgets('/workouts route redirects to templates without GoException',
       (tester) async {
     SharedPreferences.setMockInitialValues({
-      'arcfit_users': jsonEncode({
+      'arcrep_users': jsonEncode({
         'user_1': {
           'id': 'user_1',
-          'email': 'demo@arcfit.app',
+          'email': 'demo@arcrep.app',
           'name': 'Demo Athlete',
           'password': 'demo',
           'preferences': {},
           'created_at': DateTime.now().toIso8601String(),
         }
       }),
-      'arcfit_session_user_id': 'user_1',
+      'arcrep_session_user_id': 'user_1',
     });
     final prefs = await SharedPreferences.getInstance();
 
@@ -203,7 +203,7 @@ void main() {
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
         ],
-        child: const ArcFitApp(),
+        child: const ArcRepApp(),
       ),
     );
     await tester.pumpAndSettle();

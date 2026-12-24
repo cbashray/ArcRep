@@ -1,4 +1,4 @@
-// String Utilities for ArcFit
+// String Utilities for ArcRep
 
 extension StringExtension on String {
   /// Capitalizes the first letter

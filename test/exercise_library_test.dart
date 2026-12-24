@@ -1,5 +1,5 @@
-import 'package:arcfit/features/exercise_library/data/repos/local_exercise_repository.dart';
-import 'package:arcfit/features/exercise_library/data/seed/exercise_seed_data.dart';
+import 'package:arcrep/features/exercise_library/data/repos/local_exercise_repository.dart';
+import 'package:arcrep/features/exercise_library/data/seed/exercise_seed_data.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

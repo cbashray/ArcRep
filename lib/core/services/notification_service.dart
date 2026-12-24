@@ -6,10 +6,10 @@ class NotificationService {
       FlutterLocalNotificationsPlugin();
   final SharedPreferences _prefs;
 
-  static const String _reminderEnabledKey = 'arcfit_workout_reminder_enabled';
-  static const String _reminderHourKey = 'arcfit_workout_reminder_hour';
-  static const String _reminderMinuteKey = 'arcfit_workout_reminder_minute';
-  static const String _inactivityNudgeKey = 'arcfit_inactivity_nudge_enabled';
+  static const String _reminderEnabledKey = 'arcrep_workout_reminder_enabled';
+  static const String _reminderHourKey = 'arcrep_workout_reminder_hour';
+  static const String _reminderMinuteKey = 'arcrep_workout_reminder_minute';
+  static const String _inactivityNudgeKey = 'arcrep_inactivity_nudge_enabled';
 
   NotificationService(this._prefs);
 
@@ -57,8 +57,8 @@ class NotificationService {
     required String body,
   }) async {
     const android = AndroidNotificationDetails(
-      'arcfit_channel',
-      'ArcFit Notifications',
+      'arcrep_channel',
+      'ArcRep Notifications',
       channelDescription: 'Workout & Fitness Reminders',
       importance: Importance.high,
       priority: Priority.high,

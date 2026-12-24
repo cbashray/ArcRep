@@ -1,4 +1,4 @@
-/// Workout Entity for ArcFit
+/// Workout Entity for ArcRep
 class WorkoutEntity {
   final String id;
   final String userId;

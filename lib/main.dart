@@ -31,13 +31,13 @@ Future<void> main() async {
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
       ],
-      child: const ArcFitApp(),
+      child: const ArcRepApp(),
     ),
   );
 }
 
-class ArcFitApp extends ConsumerWidget {
-  const ArcFitApp({super.key});
+class ArcRepApp extends ConsumerWidget {
+  const ArcRepApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

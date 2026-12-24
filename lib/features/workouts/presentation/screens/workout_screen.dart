@@ -369,7 +369,7 @@ class _AiWorkoutGeneratorState extends ConsumerState<_AiWorkoutGenerator> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Tell ArcFit your setup and goals — get a tailored workout instantly',
+                      'Tell ArcRep your setup and goals — get a tailored workout instantly',
                       style: GoogleFonts.inter(
                         fontSize: 13,
                         color: theme.colorScheme.onSurfaceVariant,

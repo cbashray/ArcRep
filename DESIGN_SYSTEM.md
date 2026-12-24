@@ -1,4 +1,4 @@
-# ArcFit Design System Specification
+# ArcRep Design System Specification
 
 ## Design Direction: Data-Dense & Functional
 
